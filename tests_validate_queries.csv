@@ -1,0 +1,761 @@
+Study,Query_Name,Check_Type,Status,Detail,Old_Value,New_Value,Difference,Sample_Difference,Old_Execution_Time_Seconds,New_Execution_Time_Seconds,Timestamp
+BO42353,DOLPHIN_QUERIES,OLD_QUERY_EXECUTION,PASS,Old query executed successfully,,,,,50.8956,,2026-09-07 11:34:17
+BO42353,DOLPHIN_QUERIES,NEW_QUERY_EXECUTION,PASS,New query executed successfully,,,,,,1.1914,2026-09-07 11:34:17
+BO42353,DOLPHIN_QUERIES,EXECUTION_TIME,INFO,Improvement percentage: 97.66%,50.8956,1.1914,97.66%,,50.8956,1.1914,2026-09-07 11:34:17
+BO42353,DOLPHIN_QUERIES,ROW_COUNT_CHECK,PASS,Row counts match,58,58,0,,,,2026-09-07 11:34:17
+BO42353,DOLPHIN_QUERIES,COLUMN_COUNT_CHECK,PASS,Column counts match,29,29,0,,,,2026-09-07 11:34:17
+BO42353,DOLPHIN_QUERIES,COLUMN_NAME_CHECK,PASS,Column names and order match,"STUDY, COUNTRY, INVESTIGATOR_NAME, SITE_NAME, SITE_STATUS, SITE_NUMBER, SUBJECT, COHORT, ARM, SUBJECT_STATUS, VISIT, VISIT_DATE, FORM_STATUS, FORM_NAME, FIELD_LABEL, LOG_LINE_NO, MARKING_GROUP, SOURCE_QUERY_ID, QUERY_TEXT, QUERY_RESPONSE, QUERY_STATUS, QUERY_OPEN_TIMESTAMP, QUERY_OPEN_BY, QUERY_ANSWER_TIMESTAMP, QUERY_ANSWER_BY, IS_CRITICAL_VARIABLE, DAYS_OUTSTANDING, CRF_PAGE_REFERENCE_DATE, RAVE_URL_LINK","STUDY, COUNTRY, INVESTIGATOR_NAME, SITE_NAME, SITE_STATUS, SITE_NUMBER, SUBJECT, COHORT, ARM, SUBJECT_STATUS, VISIT, VISIT_DATE, FORM_STATUS, FORM_NAME, FIELD_LABEL, LOG_LINE_NO, MARKING_GROUP, SOURCE_QUERY_ID, QUERY_TEXT, QUERY_RESPONSE, QUERY_STATUS, QUERY_OPEN_TIMESTAMP, QUERY_OPEN_BY, QUERY_ANSWER_TIMESTAMP, QUERY_ANSWER_BY, IS_CRITICAL_VARIABLE, DAYS_OUTSTANDING, CRF_PAGE_REFERENCE_DATE, RAVE_URL_LINK",,,,,2026-09-07 11:34:17
+BO42353,DOLPHIN_QUERIES,FULL_DATA_CHECK,PASS,Full row values and duplicate counts match,,,,,,,2026-09-07 11:34:17
+BO42353,DOLPHIN_QUERIES,OVERALL_RESULT,PASS,Old and new query results match,,,,,,,2026-09-07 11:34:17
+BO42353,UNENTERED_PAGES,OLD_QUERY_EXECUTION,PASS,Old query executed successfully,,,,,45.0231,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,NEW_QUERY_EXECUTION,PASS,New query executed successfully,,,,,,0.9781,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,EXECUTION_TIME,INFO,Improvement percentage: 97.83%,45.0231,0.9781,97.83%,,45.0231,0.9781,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_COUNT_CHECK,PASS,Row counts match,175,175,0,,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,COLUMN_COUNT_CHECK,PASS,Column counts match,21,21,0,,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,COLUMN_NAME_CHECK,WARNING,Column names match but order is different. New result reordered for comparison.,"STUDY, COUNTRY, INVESTIGATOR_NAME, SITE_NAME, SITE_STATUS, SITE_NUMBER, SUBJECT, COHORT, ARM, SUBJECT_STATUS, VISIT, VISIT_DATE, FORM_NAME, FORM_AUDIT_STATUS, FORM_AUDIT_TIMESTAMP, FORM_REPEAT_NUMBER, CONTAINS_CRITICAL_VARIABLE, DAYS_OUTSTANDING, VISIT_TYPE, CRF_PAGE_REFERENCE_DATE, RAVE_URL_LINK","STUDY, COUNTRY, INVESTIGATOR_NAME, SITE_NAME, SITE_STATUS, SITE_NUMBER, SUBJECT, ARM, COHORT, SUBJECT_STATUS, VISIT, VISIT_DATE, FORM_NAME, FORM_AUDIT_STATUS, FORM_AUDIT_TIMESTAMP, FORM_REPEAT_NUMBER, CONTAINS_CRITICAL_VARIABLE, DAYS_OUTSTANDING, VISIT_TYPE, CRF_PAGE_REFERENCE_DATE, RAVE_URL_LINK",,,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,FULL_DATA_CHECK,FAIL,Found 350 row-level differences,Old distinct row signatures: 175,New distinct row signatures: 175,,,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,BO42353 || Belgium || Kathleen Claes || UZ Leuven Gasthuisberg || Active || 336544 || 10059 || <NULL> || NAIVE COHORT || Enrolled || Safety Follow up (Week24) || <NULL> || Visit Date || Created || 2023-12-14 06:55:32.000000 || 1 || FALSE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=88971890,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,BO42353 || Belgium || Kathleen Claes || UZ Leuven Gasthuisberg || Active || 336544 || 10059 || <NULL> || NAIVE COHORT || Enrolled || Subject Disposition || <NULL> || Subject Disposition || Created || 2023-12-14 06:55:32.000000 || 1 || TRUE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=88971878,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,BO42353 || Belgium || Kathleen Claes || UZ Leuven Gasthuisberg || Active || 336544 || 10059 || NAIVE COHORT || <NULL> || Enrolled || Safety Follow up (Week24) || <NULL> || Visit Date || Created || 2023-12-14 06:55:32.000000 || 1 || FALSE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=88971890,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,BO42353 || Belgium || Kathleen Claes || UZ Leuven Gasthuisberg || Active || 336544 || 10059 || NAIVE COHORT || <NULL> || Enrolled || Subject Disposition || <NULL> || Subject Disposition || Created || 2023-12-14 06:55:32.000000 || 1 || TRUE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=88971878,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,BO42353 || Brazil || David Machado || Hospital das Clinicas - FMUSP || Active || 337822 || 10010 || <NULL> || SWITCH COHORT || Enrolled || Kidney Dialysis || <NULL> || Kidney Dialysis - On study || Created || 2022-06-02 10:49:22.000000 || 1 || FALSE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=71671131,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,BO42353 || Brazil || David Machado || Hospital das Clinicas - FMUSP || Active || 337822 || 10010 || <NULL> || SWITCH COHORT || Enrolled || Safety Follow up (Week24) || <NULL> || Visit Date || Created || 2022-11-23 14:25:40.000000 || 1 || FALSE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=78205101,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,BO42353 || Brazil || David Machado || Hospital das Clinicas - FMUSP || Active || 337822 || 10010 || <NULL> || SWITCH COHORT || Enrolled || Subject Disposition || <NULL> || Subject Disposition || Created || 2022-06-02 10:49:22.000000 || 1 || TRUE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=71671132,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,"BO42353 || Brazil || David Machado || Hospital das Clinicas - FMUSP || Active || 337822 || 10010 || <NULL> || SWITCH COHORT || Enrolled || Unscheduled 27 Nov 2025 || 2025-11-27 || Central Lab Serum Sample for Hemolysis (Haptoglobin, LDH, Serum Creatinine) || Created || 2026-08-21 14:56:36.000000 || 1 || FALSE || 284 || Calendar Visit || 2025-11-27 || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=107952740",,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,"BO42353 || Brazil || David Machado || Hospital das Clinicas - FMUSP || Active || 337822 || 10010 || <NULL> || SWITCH COHORT || Enrolled || Unscheduled 27 Nov 2025 || 2025-11-27 || Central Lab Serum Sample for Hemolysis (Haptoglobin, LDH, Serum Creatinine, Cystatin C, BUN) || Created || 2026-08-21 14:56:36.000000 || 1 || FALSE || 284 || Calendar Visit || 2025-11-27 || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=107952741",,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,BO42353 || Brazil || David Machado || Hospital das Clinicas - FMUSP || Active || 337822 || 10010 || SWITCH COHORT || <NULL> || Enrolled || Kidney Dialysis || <NULL> || Kidney Dialysis - On study || Created || 2022-06-02 10:49:22.000000 || 1 || FALSE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=71671131,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,BO42353 || Brazil || David Machado || Hospital das Clinicas - FMUSP || Active || 337822 || 10010 || SWITCH COHORT || <NULL> || Enrolled || Safety Follow up (Week24) || <NULL> || Visit Date || Created || 2022-11-23 14:25:40.000000 || 1 || FALSE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=78205101,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,BO42353 || Brazil || David Machado || Hospital das Clinicas - FMUSP || Active || 337822 || 10010 || SWITCH COHORT || <NULL> || Enrolled || Subject Disposition || <NULL> || Subject Disposition || Created || 2022-06-02 10:49:22.000000 || 1 || TRUE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=71671132,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,"BO42353 || Brazil || David Machado || Hospital das Clinicas - FMUSP || Active || 337822 || 10010 || SWITCH COHORT || <NULL> || Enrolled || Unscheduled 27 Nov 2025 || 2025-11-27 || Central Lab Serum Sample for Hemolysis (Haptoglobin, LDH, Serum Creatinine) || Created || 2026-08-21 14:56:36.000000 || 1 || FALSE || 284 || Calendar Visit || 2025-11-27 || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=107952740",,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,"BO42353 || Brazil || David Machado || Hospital das Clinicas - FMUSP || Active || 337822 || 10010 || SWITCH COHORT || <NULL> || Enrolled || Unscheduled 27 Nov 2025 || 2025-11-27 || Central Lab Serum Sample for Hemolysis (Haptoglobin, LDH, Serum Creatinine, Cystatin C, BUN) || Created || 2026-08-21 14:56:36.000000 || 1 || FALSE || 284 || Calendar Visit || 2025-11-27 || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=107952741",,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,BO42353 || Brazil || David Machado || Hospital das Clinicas - FMUSP || Active || 337822 || 10013 || <NULL> || SWITCH COHORT || Enrolled || Safety Follow up (Week24) || <NULL> || Visit Date || Created || 2022-11-23 14:25:51.000000 || 1 || FALSE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=78205105,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,BO42353 || Brazil || David Machado || Hospital das Clinicas - FMUSP || Active || 337822 || 10013 || <NULL> || SWITCH COHORT || Enrolled || Subject Disposition || <NULL> || Subject Disposition || Created || 2022-06-23 10:18:25.000000 || 1 || TRUE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=72635900,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,BO42353 || Brazil || David Machado || Hospital das Clinicas - FMUSP || Active || 337822 || 10013 || SWITCH COHORT || <NULL> || Enrolled || Safety Follow up (Week24) || <NULL> || Visit Date || Created || 2022-11-23 14:25:51.000000 || 1 || FALSE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=78205105,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,BO42353 || Brazil || David Machado || Hospital das Clinicas - FMUSP || Active || 337822 || 10013 || SWITCH COHORT || <NULL> || Enrolled || Subject Disposition || <NULL> || Subject Disposition || Created || 2022-06-23 10:18:25.000000 || 1 || TRUE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=72635900,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,BO42353 || Brazil || David Machado || Hospital das Clinicas - FMUSP || Active || 337822 || 10048 || <NULL> || SWITCH COHORT || Enrolled || Kidney Dialysis || <NULL> || Kidney Dialysis - On study || Created || 2023-07-11 10:27:42.000000 || 1 || FALSE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=85018923,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,BO42353 || Brazil || David Machado || Hospital das Clinicas - FMUSP || Active || 337822 || 10048 || <NULL> || SWITCH COHORT || Enrolled || Safety Follow up (Week24) || <NULL> || Visit Date || Created || 2023-07-11 10:27:42.000000 || 1 || FALSE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=85018937,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,BO42353 || Brazil || David Machado || Hospital das Clinicas - FMUSP || Active || 337822 || 10048 || <NULL> || SWITCH COHORT || Enrolled || Subject Disposition || <NULL> || Subject Disposition || Created || 2023-07-11 10:27:42.000000 || 1 || TRUE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=85018924,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,BO42353 || Brazil || David Machado || Hospital das Clinicas - FMUSP || Active || 337822 || 10048 || SWITCH COHORT || <NULL> || Enrolled || Kidney Dialysis || <NULL> || Kidney Dialysis - On study || Created || 2023-07-11 10:27:42.000000 || 1 || FALSE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=85018923,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,BO42353 || Brazil || David Machado || Hospital das Clinicas - FMUSP || Active || 337822 || 10048 || SWITCH COHORT || <NULL> || Enrolled || Safety Follow up (Week24) || <NULL> || Visit Date || Created || 2023-07-11 10:27:42.000000 || 1 || FALSE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=85018937,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,BO42353 || Brazil || David Machado || Hospital das Clinicas - FMUSP || Active || 337822 || 10048 || SWITCH COHORT || <NULL> || Enrolled || Subject Disposition || <NULL> || Subject Disposition || Created || 2023-07-11 10:27:42.000000 || 1 || TRUE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=85018924,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,BO42353 || Brazil || David Machado || Hospital das Clinicas - FMUSP || Active || 337822 || 10052 || <NULL> || SWITCH COHORT || Enrolled || Kidney Dialysis || <NULL> || Kidney Dialysis - On study || Created || 2023-07-19 10:04:42.000000 || 1 || FALSE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=85257707,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,BO42353 || Brazil || David Machado || Hospital das Clinicas - FMUSP || Active || 337822 || 10052 || <NULL> || SWITCH COHORT || Enrolled || Safety Follow up (Week24) || <NULL> || Visit Date || Created || 2023-07-19 10:04:42.000000 || 1 || FALSE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=85257721,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,BO42353 || Brazil || David Machado || Hospital das Clinicas - FMUSP || Active || 337822 || 10052 || <NULL> || SWITCH COHORT || Enrolled || Subject Disposition || <NULL> || Subject Disposition || Created || 2023-07-19 10:04:42.000000 || 1 || TRUE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=85257708,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,BO42353 || Brazil || David Machado || Hospital das Clinicas - FMUSP || Active || 337822 || 10052 || SWITCH COHORT || <NULL> || Enrolled || Kidney Dialysis || <NULL> || Kidney Dialysis - On study || Created || 2023-07-19 10:04:42.000000 || 1 || FALSE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=85257707,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,BO42353 || Brazil || David Machado || Hospital das Clinicas - FMUSP || Active || 337822 || 10052 || SWITCH COHORT || <NULL> || Enrolled || Safety Follow up (Week24) || <NULL> || Visit Date || Created || 2023-07-19 10:04:42.000000 || 1 || FALSE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=85257721,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,BO42353 || Brazil || David Machado || Hospital das Clinicas - FMUSP || Active || 337822 || 10052 || SWITCH COHORT || <NULL> || Enrolled || Subject Disposition || <NULL> || Subject Disposition || Created || 2023-07-19 10:04:42.000000 || 1 || TRUE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=85257708,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,BO42353 || Brazil || David Machado || Hospital das Clinicas - FMUSP || Active || 337822 || 10058 || <NULL> || SWITCH COHORT || Enrolled || Kidney Dialysis || <NULL> || Kidney Dialysis - On study || Created || 2023-11-23 11:03:23.000000 || 1 || FALSE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=88458985,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,BO42353 || Brazil || David Machado || Hospital das Clinicas - FMUSP || Active || 337822 || 10058 || <NULL> || SWITCH COHORT || Enrolled || Safety Follow up (Week24) || <NULL> || Visit Date || Created || 2023-11-23 11:03:23.000000 || 1 || FALSE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=88458999,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,BO42353 || Brazil || David Machado || Hospital das Clinicas - FMUSP || Active || 337822 || 10058 || <NULL> || SWITCH COHORT || Enrolled || Subject Disposition || <NULL> || Subject Disposition || Created || 2023-11-23 11:03:23.000000 || 1 || TRUE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=88458986,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,BO42353 || Brazil || David Machado || Hospital das Clinicas - FMUSP || Active || 337822 || 10058 || SWITCH COHORT || <NULL> || Enrolled || Kidney Dialysis || <NULL> || Kidney Dialysis - On study || Created || 2023-11-23 11:03:23.000000 || 1 || FALSE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=88458985,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,BO42353 || Brazil || David Machado || Hospital das Clinicas - FMUSP || Active || 337822 || 10058 || SWITCH COHORT || <NULL> || Enrolled || Safety Follow up (Week24) || <NULL> || Visit Date || Created || 2023-11-23 11:03:23.000000 || 1 || FALSE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=88458999,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,BO42353 || Brazil || David Machado || Hospital das Clinicas - FMUSP || Active || 337822 || 10058 || SWITCH COHORT || <NULL> || Enrolled || Subject Disposition || <NULL> || Subject Disposition || Created || 2023-11-23 11:03:23.000000 || 1 || TRUE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=88458986,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,BO42353 || Brazil || Luis Gustavo Modelli || UPECLIN Hospital das Clinicas da Faculdade de Medicina de Botucatu || Active || 337818 || 10006 || <NULL> || SWITCH COHORT || Enrolled || Safety Follow up (Week24) || <NULL> || Visit Date || Created || 2022-11-23 14:25:20.000000 || 1 || FALSE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=78205096,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,BO42353 || Brazil || Luis Gustavo Modelli || UPECLIN Hospital das Clinicas da Faculdade de Medicina de Botucatu || Active || 337818 || 10006 || <NULL> || SWITCH COHORT || Enrolled || Subject Disposition || <NULL> || Subject Disposition || Created || 2022-04-25 13:13:33.000000 || 1 || TRUE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=70328518,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,BO42353 || Brazil || Luis Gustavo Modelli || UPECLIN Hospital das Clinicas da Faculdade de Medicina de Botucatu || Active || 337818 || 10006 || SWITCH COHORT || <NULL> || Enrolled || Safety Follow up (Week24) || <NULL> || Visit Date || Created || 2022-11-23 14:25:20.000000 || 1 || FALSE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=78205096,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,BO42353 || Brazil || Luis Gustavo Modelli || UPECLIN Hospital das Clinicas da Faculdade de Medicina de Botucatu || Active || 337818 || 10006 || SWITCH COHORT || <NULL> || Enrolled || Subject Disposition || <NULL> || Subject Disposition || Created || 2022-04-25 13:13:33.000000 || 1 || TRUE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=70328518,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,BO42353 || Brazil || Luis Gustavo Modelli || UPECLIN Hospital das Clinicas da Faculdade de Medicina de Botucatu || Active || 337818 || 10015 || <NULL> || SWITCH COHORT || Enrolled || Kidney Dialysis || <NULL> || Kidney Dialysis - On study || Created || 2022-07-06 11:23:05.000000 || 1 || FALSE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=73227225,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,BO42353 || Brazil || Luis Gustavo Modelli || UPECLIN Hospital das Clinicas da Faculdade de Medicina de Botucatu || Active || 337818 || 10015 || <NULL> || SWITCH COHORT || Enrolled || Safety Follow up (Week24) || <NULL> || Visit Date || Created || 2022-11-23 14:25:55.000000 || 1 || FALSE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=78205108,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,BO42353 || Brazil || Luis Gustavo Modelli || UPECLIN Hospital das Clinicas da Faculdade de Medicina de Botucatu || Active || 337818 || 10015 || <NULL> || SWITCH COHORT || Enrolled || Subject Disposition || <NULL> || Subject Disposition || Created || 2022-07-06 11:23:05.000000 || 1 || TRUE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=73227226,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,BO42353 || Brazil || Luis Gustavo Modelli || UPECLIN Hospital das Clinicas da Faculdade de Medicina de Botucatu || Active || 337818 || 10015 || SWITCH COHORT || <NULL> || Enrolled || Kidney Dialysis || <NULL> || Kidney Dialysis - On study || Created || 2022-07-06 11:23:05.000000 || 1 || FALSE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=73227225,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,BO42353 || Brazil || Luis Gustavo Modelli || UPECLIN Hospital das Clinicas da Faculdade de Medicina de Botucatu || Active || 337818 || 10015 || SWITCH COHORT || <NULL> || Enrolled || Safety Follow up (Week24) || <NULL> || Visit Date || Created || 2022-11-23 14:25:55.000000 || 1 || FALSE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=78205108,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,BO42353 || Brazil || Luis Gustavo Modelli || UPECLIN Hospital das Clinicas da Faculdade de Medicina de Botucatu || Active || 337818 || 10015 || SWITCH COHORT || <NULL> || Enrolled || Subject Disposition || <NULL> || Subject Disposition || Created || 2022-07-06 11:23:05.000000 || 1 || TRUE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=73227226,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,BO42353 || Brazil || Luis Gustavo Modelli || UPECLIN Hospital das Clinicas da Faculdade de Medicina de Botucatu || Active || 337818 || 10020 || <NULL> || SWITCH COHORT || Enrolled || Kidney Dialysis || <NULL> || Kidney Dialysis - On study || Created || 2022-10-26 11:17:33.000000 || 1 || FALSE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=77398562,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,BO42353 || Brazil || Luis Gustavo Modelli || UPECLIN Hospital das Clinicas da Faculdade de Medicina de Botucatu || Active || 337818 || 10020 || <NULL> || SWITCH COHORT || Enrolled || Safety Follow up (Week24) || <NULL> || Visit Date || Created || 2022-11-23 14:26:14.000000 || 1 || FALSE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=78205130,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,BO42353 || Brazil || Luis Gustavo Modelli || UPECLIN Hospital das Clinicas da Faculdade de Medicina de Botucatu || Active || 337818 || 10020 || <NULL> || SWITCH COHORT || Enrolled || Subject Disposition || <NULL> || Subject Disposition || Created || 2022-10-26 11:17:33.000000 || 1 || TRUE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=77398563,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,BO42353 || Brazil || Luis Gustavo Modelli || UPECLIN Hospital das Clinicas da Faculdade de Medicina de Botucatu || Active || 337818 || 10020 || SWITCH COHORT || <NULL> || Enrolled || Kidney Dialysis || <NULL> || Kidney Dialysis - On study || Created || 2022-10-26 11:17:33.000000 || 1 || FALSE || 0 || Non Calendar Visit || <NULL> || https://genentech-edc.mdsol.com/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP=77398562,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,ROW_DIFFERENCE,INFO,Only first 50 differences written to CSV,,,,,,,2026-09-07 11:35:03
+BO42353,UNENTERED_PAGES,OVERALL_RESULT,FAIL,Old and new query results do not match,,,,,,,2026-09-07 11:35:03
+BO42353,VISIT_OVERDUE,OLD_QUERY_EXECUTION,PASS,Old query executed successfully,,,,,26.2634,,2026-09-07 11:35:30
+BO42353,VISIT_OVERDUE,NEW_QUERY_EXECUTION,PASS,New query executed successfully,,,,,,0.6501,2026-09-07 11:35:30
+BO42353,VISIT_OVERDUE,EXECUTION_TIME,INFO,Improvement percentage: 97.52%,26.2634,0.6501,97.52%,,26.2634,0.6501,2026-09-07 11:35:30
+BO42353,VISIT_OVERDUE,ROW_COUNT_CHECK,PASS,Row counts match,49,49,0,,,,2026-09-07 11:35:30
+BO42353,VISIT_OVERDUE,COLUMN_COUNT_CHECK,PASS,Column counts match,17,17,0,,,,2026-09-07 11:35:30
+BO42353,VISIT_OVERDUE,COLUMN_NAME_CHECK,PASS,Column names and order match,"STUDY, COUNTRY, INVESTIGATOR_NAME, SITE_NAME, SITE_STATUS, SITE_NUMBER, SUBJECT, COHORT, ARM, SUBJECT_STATUS, VISIT, TARGET_DATE, OVERDUE_DATE, DAYS_OUTSTANDING, OVERDUE_DATE_STATUS, CRF_PAGE_REFERENCE_DATE, RAVE_URL_LINK","STUDY, COUNTRY, INVESTIGATOR_NAME, SITE_NAME, SITE_STATUS, SITE_NUMBER, SUBJECT, COHORT, ARM, SUBJECT_STATUS, VISIT, TARGET_DATE, OVERDUE_DATE, DAYS_OUTSTANDING, OVERDUE_DATE_STATUS, CRF_PAGE_REFERENCE_DATE, RAVE_URL_LINK",,,,,2026-09-07 11:35:30
+BO42353,VISIT_OVERDUE,FULL_DATA_CHECK,PASS,Full row values and duplicate counts match,,,,,,,2026-09-07 11:35:30
+BO42353,VISIT_OVERDUE,OVERALL_RESULT,PASS,Old and new query results match,,,,,,,2026-09-07 11:35:30
+BO42353,LAB_NAME,OLD_QUERY_EXECUTION,PASS,Old query executed successfully,,,,,9.2776,,2026-09-07 11:35:40
+BO42353,LAB_NAME,NEW_QUERY_EXECUTION,PASS,New query executed successfully,,,,,,0.6795,2026-09-07 11:35:40
+BO42353,LAB_NAME,EXECUTION_TIME,INFO,Improvement percentage: 92.68%,9.2776,0.6795,92.68%,,9.2776,0.6795,2026-09-07 11:35:40
+BO42353,LAB_NAME,ROW_COUNT_CHECK,PASS,Row counts match,8,8,0,,,,2026-09-07 11:35:40
+BO42353,LAB_NAME,COLUMN_COUNT_CHECK,PASS,Column counts match,17,17,0,,,,2026-09-07 11:35:40
+BO42353,LAB_NAME,COLUMN_NAME_CHECK,PASS,Column names and order match,"STUDY, COUNTRY, INVESTIGATOR_NAME, SITE_NAME, SITE_STATUS, SITE_NUMBER, SUBJECT, COHORT, ARM, SUBJECT_STATUS, VISIT, VISIT_DATE, COLLECTION_DATE, FORM_NAME, DAYS_OUTSTANDING, CRF_PAGE_REFERENCE_DATE, RAVE_URL_LINK","STUDY, COUNTRY, INVESTIGATOR_NAME, SITE_NAME, SITE_STATUS, SITE_NUMBER, SUBJECT, COHORT, ARM, SUBJECT_STATUS, VISIT, VISIT_DATE, COLLECTION_DATE, FORM_NAME, DAYS_OUTSTANDING, CRF_PAGE_REFERENCE_DATE, RAVE_URL_LINK",,,,,2026-09-07 11:35:40
+BO42353,LAB_NAME,FULL_DATA_CHECK,PASS,Full row values and duplicate counts match,,,,,,,2026-09-07 11:35:40
+BO42353,LAB_NAME,OVERALL_RESULT,PASS,Old and new query results match,,,,,,,2026-09-07 11:35:40
+BO42353,LAB_RANGES,OLD_QUERY_EXECUTION,PASS,Old query executed successfully,,,,,141.0055,,2026-09-07 11:38:03
+BO42353,LAB_RANGES,NEW_QUERY_EXECUTION,PASS,New query executed successfully,,,,,,2.2285,2026-09-07 11:38:03
+BO42353,LAB_RANGES,EXECUTION_TIME,INFO,Improvement percentage: 98.42%,141.0055,2.2285,98.42%,,141.0055,2.2285,2026-09-07 11:38:03
+BO42353,LAB_RANGES,ROW_COUNT_CHECK,PASS,Row counts match,228,228,0,,,,2026-09-07 11:38:03
+BO42353,LAB_RANGES,COLUMN_COUNT_CHECK,PASS,Column counts match,20,20,0,,,,2026-09-07 11:38:03
+BO42353,LAB_RANGES,COLUMN_NAME_CHECK,PASS,Column names and order match,"STUDY, COUNTRY, INVESTIGATOR_NAME, SITE_NAME, SITE_STATUS, SITE_NUMBER, SUBJECT, COHORT, ARM, SUBJECT_STATUS, VISIT, VISIT_DATE, FORM_NAME, LAB_NAME, ANALYTE_NAME, NUMERIC_VALUE, COLLECTION_DATE, DAYS_OUTSTANDING, CRF_PAGE_REFERENCE_DATE, RAVE_URL_LINK","STUDY, COUNTRY, INVESTIGATOR_NAME, SITE_NAME, SITE_STATUS, SITE_NUMBER, SUBJECT, COHORT, ARM, SUBJECT_STATUS, VISIT, VISIT_DATE, FORM_NAME, LAB_NAME, ANALYTE_NAME, NUMERIC_VALUE, COLLECTION_DATE, DAYS_OUTSTANDING, CRF_PAGE_REFERENCE_DATE, RAVE_URL_LINK",,,,,2026-09-07 11:38:03
+BO42353,LAB_RANGES,FULL_DATA_CHECK,PASS,Full row values and duplicate counts match,,,,,,,2026-09-07 11:38:03
+BO42353,LAB_RANGES,OVERALL_RESULT,PASS,Old and new query results match,,,,,,,2026-09-07 11:38:03
+BO42353,PROTOCOL_DEVIATION_QUERIES,OLD_QUERY_EXECUTION,PASS,Old query executed successfully,,,,,57.9784,,2026-09-07 11:39:03
+BO42353,PROTOCOL_DEVIATION_QUERIES,NEW_QUERY_EXECUTION,PASS,New query executed successfully,,,,,,1.7388,2026-09-07 11:39:03
+BO42353,PROTOCOL_DEVIATION_QUERIES,EXECUTION_TIME,INFO,Improvement percentage: 97%,57.9784,1.7388,97%,,57.9784,1.7388,2026-09-07 11:39:03
+BO42353,PROTOCOL_DEVIATION_QUERIES,ROW_COUNT_CHECK,PASS,Row counts match,343,343,0,,,,2026-09-07 11:39:03
+BO42353,PROTOCOL_DEVIATION_QUERIES,COLUMN_COUNT_CHECK,PASS,Column counts match,31,31,0,,,,2026-09-07 11:39:03
+BO42353,PROTOCOL_DEVIATION_QUERIES,COLUMN_NAME_CHECK,PASS,Column names and order match,"STUDY, COUNTRY, INVESTIGATOR_NAME, SITE_NAME, SITE_STATUS, SITE_NUMBER, SUBJECT, COHORT, ARM, SUBJECT_STATUS, VISIT, VISIT_DATE, FORM_STATUS, FORM_NAME, FIELD_LABEL, LOG_LINE_NO, MARKING_GROUP, SOURCE_QUERY_ID, QUERY_TEXT, QUERY_RESPONSE, QUERY_STATUS, QUERY_OPEN_TIMESTAMP, QUERY_OPEN_BY, QUERY_ANSWER_TIMESTAMP, QUERY_ANSWER_BY, QUERY_RESOLVE_TIMESTAMP, QUERY_RESOLVE_BY, IS_CRITICAL_VARIABLE, DAYS_OUTSTANDING, CRF_PAGE_REFERENCE_DATE, RAVE_URL_LINK","STUDY, COUNTRY, INVESTIGATOR_NAME, SITE_NAME, SITE_STATUS, SITE_NUMBER, SUBJECT, COHORT, ARM, SUBJECT_STATUS, VISIT, VISIT_DATE, FORM_STATUS, FORM_NAME, FIELD_LABEL, LOG_LINE_NO, MARKING_GROUP, SOURCE_QUERY_ID, QUERY_TEXT, QUERY_RESPONSE, QUERY_STATUS, QUERY_OPEN_TIMESTAMP, QUERY_OPEN_BY, QUERY_ANSWER_TIMESTAMP, QUERY_ANSWER_BY, QUERY_RESOLVE_TIMESTAMP, QUERY_RESOLVE_BY, IS_CRITICAL_VARIABLE, DAYS_OUTSTANDING, CRF_PAGE_REFERENCE_DATE, RAVE_URL_LINK",,,,,2026-09-07 11:39:03
+BO42353,PROTOCOL_DEVIATION_QUERIES,FULL_DATA_CHECK,PASS,Full row values and duplicate counts match,,,,,,,2026-09-07 11:39:03
+BO42353,PROTOCOL_DEVIATION_QUERIES,OVERALL_RESULT,PASS,Old and new query results match,,,,,,,2026-09-07 11:39:03
+BO42353,NON_CONFORMANT_FIELDS,OLD_QUERY_EXECUTION,PASS,Old query executed successfully,,,,,19.1668,,2026-09-07 11:39:23
+BO42353,NON_CONFORMANT_FIELDS,NEW_QUERY_EXECUTION,PASS,New query executed successfully,,,,,,0.5839,2026-09-07 11:39:23
+BO42353,NON_CONFORMANT_FIELDS,EXECUTION_TIME,INFO,Improvement percentage: 96.95%,19.1668,0.5839,96.95%,,19.1668,0.5839,2026-09-07 11:39:23
+BO42353,NON_CONFORMANT_FIELDS,ROW_COUNT_CHECK,PASS,Row counts match,0,0,0,,,,2026-09-07 11:39:23
+BO42353,NON_CONFORMANT_FIELDS,COLUMN_COUNT_CHECK,PASS,Column counts match,19,19,0,,,,2026-09-07 11:39:23
+BO42353,NON_CONFORMANT_FIELDS,COLUMN_NAME_CHECK,PASS,Column names and order match,"STUDY, COUNTRY, INVESTIGATOR_NAME, SITE_NAME, SITE_STATUS, SITE_NUMBER, SUBJECT, COHORT, ARM, SUBJECT_STATUS, VISIT, VISIT_DATE, FORM_NAME, RECORD_POSITION, FIELD, FIELD_VALUE, CRITICAL_VARIABLE, CRF_PAGE_REFERENCE_DATE, RAVE_URL_LINK","STUDY, COUNTRY, INVESTIGATOR_NAME, SITE_NAME, SITE_STATUS, SITE_NUMBER, SUBJECT, COHORT, ARM, SUBJECT_STATUS, VISIT, VISIT_DATE, FORM_NAME, RECORD_POSITION, FIELD, FIELD_VALUE, CRITICAL_VARIABLE, CRF_PAGE_REFERENCE_DATE, RAVE_URL_LINK",,,,,2026-09-07 11:39:23
+BO42353,NON_CONFORMANT_FIELDS,FULL_DATA_CHECK,PASS,Full row values and duplicate counts match,,,,,,,2026-09-07 11:39:23
+BO42353,NON_CONFORMANT_FIELDS,OVERALL_RESULT,PASS,Old and new query results match,,,,,,,2026-09-07 11:39:23
+BO42353,INACTIVATED_PAGES_WITH_DATA,OLD_QUERY_EXECUTION,PASS,Old query executed successfully,,,,,76.5592,,2026-09-07 11:40:41
+BO42353,INACTIVATED_PAGES_WITH_DATA,NEW_QUERY_EXECUTION,PASS,New query executed successfully,,,,,,0.9924,2026-09-07 11:40:41
+BO42353,INACTIVATED_PAGES_WITH_DATA,EXECUTION_TIME,INFO,Improvement percentage: 98.7%,76.5592,0.9924,98.7%,,76.5592,0.9924,2026-09-07 11:40:41
+BO42353,INACTIVATED_PAGES_WITH_DATA,ROW_COUNT_CHECK,PASS,Row counts match,35,35,0,,,,2026-09-07 11:40:41
+BO42353,INACTIVATED_PAGES_WITH_DATA,COLUMN_COUNT_CHECK,PASS,Column counts match,20,20,0,,,,2026-09-07 11:40:41
+BO42353,INACTIVATED_PAGES_WITH_DATA,COLUMN_NAME_CHECK,PASS,Column names and order match,"STUDY, COUNTRY, INVESTIGATOR_NAME, SITE_NAME, SITE_STATUS, SITE_NUMBER, SUBJECT, COHORT, ARM, SUBJECT_STATUS, VISIT, FORM_NAME, INACTIVATION_REASON, INACTIVATED_DATE, INACTIVATED_BY, INACTIVATED_ROLE, CRF_PAGE_REFERENCE_DATE, CONTAINS_CRITICAL_VARIABLE, COUNT_FIELD_ENTERED, RAVE_URL_LINK","STUDY, COUNTRY, INVESTIGATOR_NAME, SITE_NAME, SITE_STATUS, SITE_NUMBER, SUBJECT, COHORT, ARM, SUBJECT_STATUS, VISIT, FORM_NAME, INACTIVATION_REASON, INACTIVATED_DATE, INACTIVATED_BY, INACTIVATED_ROLE, CRF_PAGE_REFERENCE_DATE, CONTAINS_CRITICAL_VARIABLE, COUNT_FIELD_ENTERED, RAVE_URL_LINK",,,,,2026-09-07 11:40:41
+BO42353,INACTIVATED_PAGES_WITH_DATA,FULL_DATA_CHECK,PASS,Full row values and duplicate counts match,,,,,,,2026-09-07 11:40:41
+BO42353,INACTIVATED_PAGES_WITH_DATA,OVERALL_RESULT,PASS,Old and new query results match,,,,,,,2026-09-07 11:40:41
+BO42353,SDV_OUTSTANDING,OLD_QUERY_EXECUTION,PASS,Old query executed successfully,,,,,117.9998,,2026-09-07 11:42:51
+BO42353,SDV_OUTSTANDING,NEW_QUERY_EXECUTION,PASS,New query executed successfully,,,,,,12.3335,2026-09-07 11:42:51
+BO42353,SDV_OUTSTANDING,EXECUTION_TIME,INFO,Improvement percentage: 89.55%,117.9998,12.3335,89.55%,,117.9998,12.3335,2026-09-07 11:42:51
+BO42353,SDV_OUTSTANDING,ROW_COUNT_CHECK,PASS,Row counts match,27551,27551,0,,,,2026-09-07 11:42:51
+BO42353,SDV_OUTSTANDING,COLUMN_COUNT_CHECK,PASS,Column counts match,45,45,0,,,,2026-09-07 11:42:51
+BO42353,SDV_OUTSTANDING,COLUMN_NAME_CHECK,PASS,Column names and order match,"STUDY, COUNTRY, INVESTIGATOR_NAME, SITE_NAME, SITE_NUMBER, SUBJECT, SUBJECT_STATUS, VISIT, VISIT_DATE, FORM_NAME, FIELD_NAME, LOG_LINE, AUDIT_SUBCATEGORY_NAME, VALUE, ENTRY_DATE_TIME, STICKY_ACKNOWLEDGED, REVIEW_TMP_DATA_COMPLIANCE, EVER_SDV, CURRENT_SDV_STATUS, PREVIOUS_SDV_DATE, CRF_PAGE_REFERENCE_DATE, NUMBER_OF_SDVABLE_DATA_POINTS_SITE, NUMBER_OF_DATA_POINTS_PENDING_FOR_SDV_SITE, NUMBER_OF_DATA_POINTS_SDV_COMPLETE_SITE, NUMBER_OF_SDVABLE_DATA_POINTS_COUNTRY, NUMBER_OF_DATA_POINTS_PENDING_FOR_SDV_COUNTRY, NUMBER_OF_DATA_POINTS_SDV_COMPLETE_COUNTRY, NUMBER_OF_SDVABLE_DATA_POINTS_SUBJECT, NUMBER_OF_DATA_POINTS_PENDING_FOR_SDV_SUBJECT, NUMBER_OF_DATA_POINTS_SDV_COMPLETE_SUBJECT, NUMBER_OF_SDVABLE_DATA_POINTS_STUDY, NUMBER_OF_DATA_POINTS_PENDING_FOR_SDV_STUDY, NUMBER_OF_DATA_POINTS_SDV_COMPLETE_STUDY, PERCENTAGE_SDV_COMPLETE_SITE, PERCENTAGE_SDV_PENDING_SITE, PERCENTAGE_SDV_COMPLETE_COUNTRY, PERCENTAGE_SDV_PENDING_COUNTRY, PERCENTAGE_SDV_COMPLETE_SUBJECT, PERCENTAGE_SDV_PENDING_SUBJECT, PERCENTAGE_SDV_COMPLETE_STUDY, PERCENTAGE_SDV_PENDING_STUDY, COHORT, ARM, SITE_STATUS, RAVE_URL_LINK","STUDY, COUNTRY, INVESTIGATOR_NAME, SITE_NAME, SITE_NUMBER, SUBJECT, SUBJECT_STATUS, VISIT, VISIT_DATE, FORM_NAME, FIELD_NAME, LOG_LINE, AUDIT_SUBCATEGORY_NAME, VALUE, ENTRY_DATE_TIME, STICKY_ACKNOWLEDGED, REVIEW_TMP_DATA_COMPLIANCE, EVER_SDV, CURRENT_SDV_STATUS, PREVIOUS_SDV_DATE, CRF_PAGE_REFERENCE_DATE, NUMBER_OF_SDVABLE_DATA_POINTS_SITE, NUMBER_OF_DATA_POINTS_PENDING_FOR_SDV_SITE, NUMBER_OF_DATA_POINTS_SDV_COMPLETE_SITE, NUMBER_OF_SDVABLE_DATA_POINTS_COUNTRY, NUMBER_OF_DATA_POINTS_PENDING_FOR_SDV_COUNTRY, NUMBER_OF_DATA_POINTS_SDV_COMPLETE_COUNTRY, NUMBER_OF_SDVABLE_DATA_POINTS_SUBJECT, NUMBER_OF_DATA_POINTS_PENDING_FOR_SDV_SUBJECT, NUMBER_OF_DATA_POINTS_SDV_COMPLETE_SUBJECT, NUMBER_OF_SDVABLE_DATA_POINTS_STUDY, NUMBER_OF_DATA_POINTS_PENDING_FOR_SDV_STUDY, NUMBER_OF_DATA_POINTS_SDV_COMPLETE_STUDY, PERCENTAGE_SDV_COMPLETE_SITE, PERCENTAGE_SDV_PENDING_SITE, PERCENTAGE_SDV_COMPLETE_COUNTRY, PERCENTAGE_SDV_PENDING_COUNTRY, PERCENTAGE_SDV_COMPLETE_SUBJECT, PERCENTAGE_SDV_PENDING_SUBJECT, PERCENTAGE_SDV_COMPLETE_STUDY, PERCENTAGE_SDV_PENDING_STUDY, COHORT, ARM, SITE_STATUS, RAVE_URL_LINK",,,,,2026-09-07 11:42:51
+BO42353,SDV_OUTSTANDING,FULL_DATA_CHECK,PASS,Full row values and duplicate counts match,,,,,,,2026-09-07 11:43:04
+BO42353,SDV_OUTSTANDING,OVERALL_RESULT,PASS,Old and new query results match,,,,,,,2026-09-07 11:43:04
+BO42353,SUBJECTS,OLD_QUERY_EXECUTION,PASS,Old query executed successfully,,,,,5.7037,,2026-09-07 11:43:15
+BO42353,SUBJECTS,NEW_QUERY_EXECUTION,PASS,New query executed successfully,,,,,,5.0622,2026-09-07 11:43:15
+BO42353,SUBJECTS,EXECUTION_TIME,INFO,Improvement percentage: 11.25%,5.7037,5.0622,11.25%,,5.7037,5.0622,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_COUNT_CHECK,PASS,Row counts match,83,83,0,,,,2026-09-07 11:43:15
+BO42353,SUBJECTS,COLUMN_COUNT_CHECK,PASS,Column counts match,12,12,0,,,,2026-09-07 11:43:15
+BO42353,SUBJECTS,COLUMN_NAME_CHECK,PASS,Column names and order match,"STUDY, COUNTRY, INVESTIGATOR_NAME, SITE_NUMBER, SITE_NAME, SITE_STATUS, COUNTRY_STUDY_MANAGER, SUBJECT, SUBJECT_STATUS, COHORT, ARM, VISIT","STUDY, COUNTRY, INVESTIGATOR_NAME, SITE_NUMBER, SITE_NAME, SITE_STATUS, COUNTRY_STUDY_MANAGER, SUBJECT, SUBJECT_STATUS, COHORT, ARM, VISIT",,,,,2026-09-07 11:43:15
+BO42353,SUBJECTS,FULL_DATA_CHECK,FAIL,Found 148 row-level differences,Old distinct row signatures: 83,New distinct row signatures: 83,,,,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,"BO42353 || Belgium || Kathleen Claes || 336544 || UZ Leuven Gasthuisberg || Active || sampada.mahajan@iqvia.com,
+wojciech.wawro2@iqvia.com (POC),
+anju.khedar@businesspartner.roche.com,
+rossella.stefani@iqvia.com,
+camilla.danckaarts@roche.com,
+rohit.mahadev@iqvia.com || 10059 || Enrolled || NAIVE COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,"BO42353 || Belgium || Kathleen Claes || 336544 || UZ Leuven Gasthuisberg || Active || sampada.mahajan@iqvia.com,
+wojciech.wawro2@iqvia.com (POC),
+anju.khedar@businesspartner.roche.com,
+rossella.stefani@iqvia.com,
+camilla.danckaarts@roche.com,
+rohit.mahadev@iqvia.com || 10069 || Completed || SWITCH COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,"BO42353 || Belgium || Kathleen Claes || 336544 || UZ Leuven Gasthuisberg || Active || wojciech.wawro2@iqvia.com (POC),
+anju.khedar@businesspartner.roche.com,
+sampada.mahajan@iqvia.com,
+rohit.mahadev@iqvia.com,
+rossella.stefani@iqvia.com,
+camilla.danckaarts@roche.com || 10059 || Enrolled || NAIVE COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,"BO42353 || Belgium || Kathleen Claes || 336544 || UZ Leuven Gasthuisberg || Active || wojciech.wawro2@iqvia.com (POC),
+anju.khedar@businesspartner.roche.com,
+sampada.mahajan@iqvia.com,
+rohit.mahadev@iqvia.com,
+rossella.stefani@iqvia.com,
+camilla.danckaarts@roche.com || 10069 || Completed || SWITCH COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,"BO42353 || Brazil || David Machado || 337822 || Hospital das Clinicas - FMUSP || Active || gabriella.silva@iqvia.com,
+ariane.defreitas@iqvia.com,
+matheus.trindade@iqvia.com,
+mariaeduarda.silva@iqvia.com,
+anju.khedar@businesspartner.roche.com,
+rossella.stefani@iqvia.com,
+renata.baccaromadeu@iqvia.com,
+rohit.mahadev@iqvia.com,
+yukie.kuwabara@roche.com (POC),
+luis.cara@iqvia.com,
+ester.horie@external.roche.com,
+elvis.lima@iqvia.com (POC),
+sampada.mahajan@iqvia.com,
+elvis.lima@iqvia.com,
+patricia.becegato@roche.com || 10010 || Enrolled || SWITCH COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,"BO42353 || Brazil || David Machado || 337822 || Hospital das Clinicas - FMUSP || Active || gabriella.silva@iqvia.com,
+ariane.defreitas@iqvia.com,
+matheus.trindade@iqvia.com,
+mariaeduarda.silva@iqvia.com,
+anju.khedar@businesspartner.roche.com,
+rossella.stefani@iqvia.com,
+renata.baccaromadeu@iqvia.com,
+rohit.mahadev@iqvia.com,
+yukie.kuwabara@roche.com (POC),
+luis.cara@iqvia.com,
+ester.horie@external.roche.com,
+elvis.lima@iqvia.com (POC),
+sampada.mahajan@iqvia.com,
+elvis.lima@iqvia.com,
+patricia.becegato@roche.com || 10013 || Enrolled || SWITCH COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,"BO42353 || Brazil || David Machado || 337822 || Hospital das Clinicas - FMUSP || Active || gabriella.silva@iqvia.com,
+ariane.defreitas@iqvia.com,
+matheus.trindade@iqvia.com,
+mariaeduarda.silva@iqvia.com,
+anju.khedar@businesspartner.roche.com,
+rossella.stefani@iqvia.com,
+renata.baccaromadeu@iqvia.com,
+rohit.mahadev@iqvia.com,
+yukie.kuwabara@roche.com (POC),
+luis.cara@iqvia.com,
+ester.horie@external.roche.com,
+elvis.lima@iqvia.com (POC),
+sampada.mahajan@iqvia.com,
+elvis.lima@iqvia.com,
+patricia.becegato@roche.com || 10048 || Enrolled || SWITCH COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,"BO42353 || Brazil || David Machado || 337822 || Hospital das Clinicas - FMUSP || Active || gabriella.silva@iqvia.com,
+ariane.defreitas@iqvia.com,
+matheus.trindade@iqvia.com,
+mariaeduarda.silva@iqvia.com,
+anju.khedar@businesspartner.roche.com,
+rossella.stefani@iqvia.com,
+renata.baccaromadeu@iqvia.com,
+rohit.mahadev@iqvia.com,
+yukie.kuwabara@roche.com (POC),
+luis.cara@iqvia.com,
+ester.horie@external.roche.com,
+elvis.lima@iqvia.com (POC),
+sampada.mahajan@iqvia.com,
+elvis.lima@iqvia.com,
+patricia.becegato@roche.com || 10052 || Enrolled || SWITCH COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,"BO42353 || Brazil || David Machado || 337822 || Hospital das Clinicas - FMUSP || Active || gabriella.silva@iqvia.com,
+ariane.defreitas@iqvia.com,
+matheus.trindade@iqvia.com,
+mariaeduarda.silva@iqvia.com,
+anju.khedar@businesspartner.roche.com,
+rossella.stefani@iqvia.com,
+renata.baccaromadeu@iqvia.com,
+rohit.mahadev@iqvia.com,
+yukie.kuwabara@roche.com (POC),
+luis.cara@iqvia.com,
+ester.horie@external.roche.com,
+elvis.lima@iqvia.com (POC),
+sampada.mahajan@iqvia.com,
+elvis.lima@iqvia.com,
+patricia.becegato@roche.com || 10058 || Enrolled || SWITCH COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,"BO42353 || Brazil || David Machado || 337822 || Hospital das Clinicas - FMUSP || Active || renata.baccaromadeu@iqvia.com,
+rohit.mahadev@iqvia.com,
+gabriella.silva@iqvia.com,
+ariane.defreitas@iqvia.com,
+patricia.becegato@roche.com,
+elvis.lima@iqvia.com,
+mariaeduarda.silva@iqvia.com,
+anju.khedar@businesspartner.roche.com,
+matheus.trindade@iqvia.com,
+rossella.stefani@iqvia.com,
+luis.cara@iqvia.com,
+ester.horie@external.roche.com,
+elvis.lima@iqvia.com (POC),
+sampada.mahajan@iqvia.com,
+yukie.kuwabara@roche.com (POC) || 10010 || Enrolled || SWITCH COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,"BO42353 || Brazil || David Machado || 337822 || Hospital das Clinicas - FMUSP || Active || renata.baccaromadeu@iqvia.com,
+rohit.mahadev@iqvia.com,
+gabriella.silva@iqvia.com,
+ariane.defreitas@iqvia.com,
+patricia.becegato@roche.com,
+elvis.lima@iqvia.com,
+mariaeduarda.silva@iqvia.com,
+anju.khedar@businesspartner.roche.com,
+matheus.trindade@iqvia.com,
+rossella.stefani@iqvia.com,
+luis.cara@iqvia.com,
+ester.horie@external.roche.com,
+elvis.lima@iqvia.com (POC),
+sampada.mahajan@iqvia.com,
+yukie.kuwabara@roche.com (POC) || 10013 || Enrolled || SWITCH COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,"BO42353 || Brazil || David Machado || 337822 || Hospital das Clinicas - FMUSP || Active || renata.baccaromadeu@iqvia.com,
+rohit.mahadev@iqvia.com,
+gabriella.silva@iqvia.com,
+ariane.defreitas@iqvia.com,
+patricia.becegato@roche.com,
+elvis.lima@iqvia.com,
+mariaeduarda.silva@iqvia.com,
+anju.khedar@businesspartner.roche.com,
+matheus.trindade@iqvia.com,
+rossella.stefani@iqvia.com,
+luis.cara@iqvia.com,
+ester.horie@external.roche.com,
+elvis.lima@iqvia.com (POC),
+sampada.mahajan@iqvia.com,
+yukie.kuwabara@roche.com (POC) || 10048 || Enrolled || SWITCH COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,"BO42353 || Brazil || David Machado || 337822 || Hospital das Clinicas - FMUSP || Active || renata.baccaromadeu@iqvia.com,
+rohit.mahadev@iqvia.com,
+gabriella.silva@iqvia.com,
+ariane.defreitas@iqvia.com,
+patricia.becegato@roche.com,
+elvis.lima@iqvia.com,
+mariaeduarda.silva@iqvia.com,
+anju.khedar@businesspartner.roche.com,
+matheus.trindade@iqvia.com,
+rossella.stefani@iqvia.com,
+luis.cara@iqvia.com,
+ester.horie@external.roche.com,
+elvis.lima@iqvia.com (POC),
+sampada.mahajan@iqvia.com,
+yukie.kuwabara@roche.com (POC) || 10052 || Enrolled || SWITCH COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,"BO42353 || Brazil || David Machado || 337822 || Hospital das Clinicas - FMUSP || Active || renata.baccaromadeu@iqvia.com,
+rohit.mahadev@iqvia.com,
+gabriella.silva@iqvia.com,
+ariane.defreitas@iqvia.com,
+patricia.becegato@roche.com,
+elvis.lima@iqvia.com,
+mariaeduarda.silva@iqvia.com,
+anju.khedar@businesspartner.roche.com,
+matheus.trindade@iqvia.com,
+rossella.stefani@iqvia.com,
+luis.cara@iqvia.com,
+ester.horie@external.roche.com,
+elvis.lima@iqvia.com (POC),
+sampada.mahajan@iqvia.com,
+yukie.kuwabara@roche.com (POC) || 10058 || Enrolled || SWITCH COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,"BO42353 || Brazil || Luis Gustavo Modelli || 337818 || UPECLIN Hospital das Clinicas da Faculdade de Medicina de Botucatu || Active || gabriella.silva@iqvia.com,
+ariane.defreitas@iqvia.com,
+matheus.trindade@iqvia.com,
+mariaeduarda.silva@iqvia.com,
+anju.khedar@businesspartner.roche.com,
+rossella.stefani@iqvia.com,
+renata.baccaromadeu@iqvia.com,
+rohit.mahadev@iqvia.com,
+yukie.kuwabara@roche.com (POC),
+luis.cara@iqvia.com,
+ester.horie@external.roche.com,
+elvis.lima@iqvia.com (POC),
+sampada.mahajan@iqvia.com,
+elvis.lima@iqvia.com,
+patricia.becegato@roche.com || 10006 || Enrolled || SWITCH COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,"BO42353 || Brazil || Luis Gustavo Modelli || 337818 || UPECLIN Hospital das Clinicas da Faculdade de Medicina de Botucatu || Active || gabriella.silva@iqvia.com,
+ariane.defreitas@iqvia.com,
+matheus.trindade@iqvia.com,
+mariaeduarda.silva@iqvia.com,
+anju.khedar@businesspartner.roche.com,
+rossella.stefani@iqvia.com,
+renata.baccaromadeu@iqvia.com,
+rohit.mahadev@iqvia.com,
+yukie.kuwabara@roche.com (POC),
+luis.cara@iqvia.com,
+ester.horie@external.roche.com,
+elvis.lima@iqvia.com (POC),
+sampada.mahajan@iqvia.com,
+elvis.lima@iqvia.com,
+patricia.becegato@roche.com || 10015 || Enrolled || SWITCH COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,"BO42353 || Brazil || Luis Gustavo Modelli || 337818 || UPECLIN Hospital das Clinicas da Faculdade de Medicina de Botucatu || Active || gabriella.silva@iqvia.com,
+ariane.defreitas@iqvia.com,
+matheus.trindade@iqvia.com,
+mariaeduarda.silva@iqvia.com,
+anju.khedar@businesspartner.roche.com,
+rossella.stefani@iqvia.com,
+renata.baccaromadeu@iqvia.com,
+rohit.mahadev@iqvia.com,
+yukie.kuwabara@roche.com (POC),
+luis.cara@iqvia.com,
+ester.horie@external.roche.com,
+elvis.lima@iqvia.com (POC),
+sampada.mahajan@iqvia.com,
+elvis.lima@iqvia.com,
+patricia.becegato@roche.com || 10020 || Enrolled || SWITCH COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,"BO42353 || Brazil || Luis Gustavo Modelli || 337818 || UPECLIN Hospital das Clinicas da Faculdade de Medicina de Botucatu || Active || gabriella.silva@iqvia.com,
+ariane.defreitas@iqvia.com,
+matheus.trindade@iqvia.com,
+mariaeduarda.silva@iqvia.com,
+anju.khedar@businesspartner.roche.com,
+rossella.stefani@iqvia.com,
+renata.baccaromadeu@iqvia.com,
+rohit.mahadev@iqvia.com,
+yukie.kuwabara@roche.com (POC),
+luis.cara@iqvia.com,
+ester.horie@external.roche.com,
+elvis.lima@iqvia.com (POC),
+sampada.mahajan@iqvia.com,
+elvis.lima@iqvia.com,
+patricia.becegato@roche.com || 10024 || Enrolled || NAIVE COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,"BO42353 || Brazil || Luis Gustavo Modelli || 337818 || UPECLIN Hospital das Clinicas da Faculdade de Medicina de Botucatu || Active || gabriella.silva@iqvia.com,
+ariane.defreitas@iqvia.com,
+matheus.trindade@iqvia.com,
+mariaeduarda.silva@iqvia.com,
+anju.khedar@businesspartner.roche.com,
+rossella.stefani@iqvia.com,
+renata.baccaromadeu@iqvia.com,
+rohit.mahadev@iqvia.com,
+yukie.kuwabara@roche.com (POC),
+luis.cara@iqvia.com,
+ester.horie@external.roche.com,
+elvis.lima@iqvia.com (POC),
+sampada.mahajan@iqvia.com,
+elvis.lima@iqvia.com,
+patricia.becegato@roche.com || 10039 || Enrolled || NAIVE COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,"BO42353 || Brazil || Luis Gustavo Modelli || 337818 || UPECLIN Hospital das Clinicas da Faculdade de Medicina de Botucatu || Active || gabriella.silva@iqvia.com,
+ariane.defreitas@iqvia.com,
+matheus.trindade@iqvia.com,
+mariaeduarda.silva@iqvia.com,
+anju.khedar@businesspartner.roche.com,
+rossella.stefani@iqvia.com,
+renata.baccaromadeu@iqvia.com,
+rohit.mahadev@iqvia.com,
+yukie.kuwabara@roche.com (POC),
+luis.cara@iqvia.com,
+ester.horie@external.roche.com,
+elvis.lima@iqvia.com (POC),
+sampada.mahajan@iqvia.com,
+elvis.lima@iqvia.com,
+patricia.becegato@roche.com || 10055 || Enrolled || NAIVE COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,"BO42353 || Brazil || Luis Gustavo Modelli || 337818 || UPECLIN Hospital das Clinicas da Faculdade de Medicina de Botucatu || Active || renata.baccaromadeu@iqvia.com,
+rohit.mahadev@iqvia.com,
+gabriella.silva@iqvia.com,
+ariane.defreitas@iqvia.com,
+patricia.becegato@roche.com,
+elvis.lima@iqvia.com,
+mariaeduarda.silva@iqvia.com,
+anju.khedar@businesspartner.roche.com,
+matheus.trindade@iqvia.com,
+rossella.stefani@iqvia.com,
+luis.cara@iqvia.com,
+ester.horie@external.roche.com,
+elvis.lima@iqvia.com (POC),
+sampada.mahajan@iqvia.com,
+yukie.kuwabara@roche.com (POC) || 10006 || Enrolled || SWITCH COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,"BO42353 || Brazil || Luis Gustavo Modelli || 337818 || UPECLIN Hospital das Clinicas da Faculdade de Medicina de Botucatu || Active || renata.baccaromadeu@iqvia.com,
+rohit.mahadev@iqvia.com,
+gabriella.silva@iqvia.com,
+ariane.defreitas@iqvia.com,
+patricia.becegato@roche.com,
+elvis.lima@iqvia.com,
+mariaeduarda.silva@iqvia.com,
+anju.khedar@businesspartner.roche.com,
+matheus.trindade@iqvia.com,
+rossella.stefani@iqvia.com,
+luis.cara@iqvia.com,
+ester.horie@external.roche.com,
+elvis.lima@iqvia.com (POC),
+sampada.mahajan@iqvia.com,
+yukie.kuwabara@roche.com (POC) || 10015 || Enrolled || SWITCH COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,"BO42353 || Brazil || Luis Gustavo Modelli || 337818 || UPECLIN Hospital das Clinicas da Faculdade de Medicina de Botucatu || Active || renata.baccaromadeu@iqvia.com,
+rohit.mahadev@iqvia.com,
+gabriella.silva@iqvia.com,
+ariane.defreitas@iqvia.com,
+patricia.becegato@roche.com,
+elvis.lima@iqvia.com,
+mariaeduarda.silva@iqvia.com,
+anju.khedar@businesspartner.roche.com,
+matheus.trindade@iqvia.com,
+rossella.stefani@iqvia.com,
+luis.cara@iqvia.com,
+ester.horie@external.roche.com,
+elvis.lima@iqvia.com (POC),
+sampada.mahajan@iqvia.com,
+yukie.kuwabara@roche.com (POC) || 10020 || Enrolled || SWITCH COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,"BO42353 || Brazil || Luis Gustavo Modelli || 337818 || UPECLIN Hospital das Clinicas da Faculdade de Medicina de Botucatu || Active || renata.baccaromadeu@iqvia.com,
+rohit.mahadev@iqvia.com,
+gabriella.silva@iqvia.com,
+ariane.defreitas@iqvia.com,
+patricia.becegato@roche.com,
+elvis.lima@iqvia.com,
+mariaeduarda.silva@iqvia.com,
+anju.khedar@businesspartner.roche.com,
+matheus.trindade@iqvia.com,
+rossella.stefani@iqvia.com,
+luis.cara@iqvia.com,
+ester.horie@external.roche.com,
+elvis.lima@iqvia.com (POC),
+sampada.mahajan@iqvia.com,
+yukie.kuwabara@roche.com (POC) || 10024 || Enrolled || NAIVE COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,"BO42353 || Brazil || Luis Gustavo Modelli || 337818 || UPECLIN Hospital das Clinicas da Faculdade de Medicina de Botucatu || Active || renata.baccaromadeu@iqvia.com,
+rohit.mahadev@iqvia.com,
+gabriella.silva@iqvia.com,
+ariane.defreitas@iqvia.com,
+patricia.becegato@roche.com,
+elvis.lima@iqvia.com,
+mariaeduarda.silva@iqvia.com,
+anju.khedar@businesspartner.roche.com,
+matheus.trindade@iqvia.com,
+rossella.stefani@iqvia.com,
+luis.cara@iqvia.com,
+ester.horie@external.roche.com,
+elvis.lima@iqvia.com (POC),
+sampada.mahajan@iqvia.com,
+yukie.kuwabara@roche.com (POC) || 10039 || Enrolled || NAIVE COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,"BO42353 || Brazil || Luis Gustavo Modelli || 337818 || UPECLIN Hospital das Clinicas da Faculdade de Medicina de Botucatu || Active || renata.baccaromadeu@iqvia.com,
+rohit.mahadev@iqvia.com,
+gabriella.silva@iqvia.com,
+ariane.defreitas@iqvia.com,
+patricia.becegato@roche.com,
+elvis.lima@iqvia.com,
+mariaeduarda.silva@iqvia.com,
+anju.khedar@businesspartner.roche.com,
+matheus.trindade@iqvia.com,
+rossella.stefani@iqvia.com,
+luis.cara@iqvia.com,
+ester.horie@external.roche.com,
+elvis.lima@iqvia.com (POC),
+sampada.mahajan@iqvia.com,
+yukie.kuwabara@roche.com (POC) || 10055 || Enrolled || NAIVE COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,"BO42353 || Brazil || Pedro Augusto Macedo De Souza || 337819 || Santa Casa de Misericordia; de Belo Horizonte || Active || gabriella.silva@iqvia.com,
+ariane.defreitas@iqvia.com,
+matheus.trindade@iqvia.com,
+mariaeduarda.silva@iqvia.com,
+anju.khedar@businesspartner.roche.com,
+rossella.stefani@iqvia.com,
+renata.baccaromadeu@iqvia.com,
+rohit.mahadev@iqvia.com,
+yukie.kuwabara@roche.com (POC),
+luis.cara@iqvia.com,
+ester.horie@external.roche.com,
+elvis.lima@iqvia.com (POC),
+sampada.mahajan@iqvia.com,
+elvis.lima@iqvia.com,
+patricia.becegato@roche.com || 10035 || Enrolled || NAIVE COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,"BO42353 || Brazil || Pedro Augusto Macedo De Souza || 337819 || Santa Casa de Misericordia; de Belo Horizonte || Active || gabriella.silva@iqvia.com,
+ariane.defreitas@iqvia.com,
+matheus.trindade@iqvia.com,
+mariaeduarda.silva@iqvia.com,
+anju.khedar@businesspartner.roche.com,
+rossella.stefani@iqvia.com,
+renata.baccaromadeu@iqvia.com,
+rohit.mahadev@iqvia.com,
+yukie.kuwabara@roche.com (POC),
+luis.cara@iqvia.com,
+ester.horie@external.roche.com,
+elvis.lima@iqvia.com (POC),
+sampada.mahajan@iqvia.com,
+elvis.lima@iqvia.com,
+patricia.becegato@roche.com || 10050 || Enrolled || NAIVE COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,"BO42353 || Brazil || Pedro Augusto Macedo De Souza || 337819 || Santa Casa de Misericordia; de Belo Horizonte || Active || gabriella.silva@iqvia.com,
+ariane.defreitas@iqvia.com,
+matheus.trindade@iqvia.com,
+mariaeduarda.silva@iqvia.com,
+anju.khedar@businesspartner.roche.com,
+rossella.stefani@iqvia.com,
+renata.baccaromadeu@iqvia.com,
+rohit.mahadev@iqvia.com,
+yukie.kuwabara@roche.com (POC),
+luis.cara@iqvia.com,
+ester.horie@external.roche.com,
+elvis.lima@iqvia.com (POC),
+sampada.mahajan@iqvia.com,
+elvis.lima@iqvia.com,
+patricia.becegato@roche.com || 10080 || Enrolled || NAIVE COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,"BO42353 || Brazil || Pedro Augusto Macedo De Souza || 337819 || Santa Casa de Misericordia; de Belo Horizonte || Active || renata.baccaromadeu@iqvia.com,
+rohit.mahadev@iqvia.com,
+gabriella.silva@iqvia.com,
+ariane.defreitas@iqvia.com,
+patricia.becegato@roche.com,
+elvis.lima@iqvia.com,
+mariaeduarda.silva@iqvia.com,
+anju.khedar@businesspartner.roche.com,
+matheus.trindade@iqvia.com,
+rossella.stefani@iqvia.com,
+luis.cara@iqvia.com,
+ester.horie@external.roche.com,
+elvis.lima@iqvia.com (POC),
+sampada.mahajan@iqvia.com,
+yukie.kuwabara@roche.com (POC) || 10035 || Enrolled || NAIVE COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,"BO42353 || Brazil || Pedro Augusto Macedo De Souza || 337819 || Santa Casa de Misericordia; de Belo Horizonte || Active || renata.baccaromadeu@iqvia.com,
+rohit.mahadev@iqvia.com,
+gabriella.silva@iqvia.com,
+ariane.defreitas@iqvia.com,
+patricia.becegato@roche.com,
+elvis.lima@iqvia.com,
+mariaeduarda.silva@iqvia.com,
+anju.khedar@businesspartner.roche.com,
+matheus.trindade@iqvia.com,
+rossella.stefani@iqvia.com,
+luis.cara@iqvia.com,
+ester.horie@external.roche.com,
+elvis.lima@iqvia.com (POC),
+sampada.mahajan@iqvia.com,
+yukie.kuwabara@roche.com (POC) || 10050 || Enrolled || NAIVE COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,"BO42353 || Brazil || Pedro Augusto Macedo De Souza || 337819 || Santa Casa de Misericordia; de Belo Horizonte || Active || renata.baccaromadeu@iqvia.com,
+rohit.mahadev@iqvia.com,
+gabriella.silva@iqvia.com,
+ariane.defreitas@iqvia.com,
+patricia.becegato@roche.com,
+elvis.lima@iqvia.com,
+mariaeduarda.silva@iqvia.com,
+anju.khedar@businesspartner.roche.com,
+matheus.trindade@iqvia.com,
+rossella.stefani@iqvia.com,
+luis.cara@iqvia.com,
+ester.horie@external.roche.com,
+elvis.lima@iqvia.com (POC),
+sampada.mahajan@iqvia.com,
+yukie.kuwabara@roche.com (POC) || 10080 || Enrolled || NAIVE COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,"BO42353 || Canada || Kim Ambler || 335429 || Vancouver General Hospital || Active || sampada.mahajan@iqvia.com,
+anju.khedar@businesspartner.roche.com,
+rossella.stefani@iqvia.com,
+elvis.lima@iqvia.com (POC),
+shairanichole.dacillo@iqvia.com,
+rohit.mahadev@iqvia.com || 10016 || Enrolled || SWITCH COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,"BO42353 || Canada || Kim Ambler || 335429 || Vancouver General Hospital || Active || sampada.mahajan@iqvia.com,
+anju.khedar@businesspartner.roche.com,
+rossella.stefani@iqvia.com,
+elvis.lima@iqvia.com (POC),
+shairanichole.dacillo@iqvia.com,
+rohit.mahadev@iqvia.com || 10074 || Enrolled || SWITCH COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,"BO42353 || Canada || Kim Ambler || 335429 || Vancouver General Hospital || Active || sampada.mahajan@iqvia.com,
+anju.khedar@businesspartner.roche.com,
+shairanichole.dacillo@iqvia.com,
+rohit.mahadev@iqvia.com,
+rossella.stefani@iqvia.com,
+elvis.lima@iqvia.com (POC) || 10016 || Enrolled || SWITCH COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,"BO42353 || Canada || Kim Ambler || 335429 || Vancouver General Hospital || Active || sampada.mahajan@iqvia.com,
+anju.khedar@businesspartner.roche.com,
+shairanichole.dacillo@iqvia.com,
+rohit.mahadev@iqvia.com,
+rossella.stefani@iqvia.com,
+elvis.lima@iqvia.com (POC) || 10074 || Enrolled || SWITCH COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,"BO42353 || France || Julien Hogan || 337174 || Hôpital Robert Debré; Nephrologie pediatrique || Active || anju.khedar@businesspartner.roche.com,
+rohit.mahadev@iqvia.com,
+maxence.bataille@roche.com,
+rossella.stefani@iqvia.com,
+sampada.mahajan@iqvia.com,
+wojciech.wawro2@iqvia.com (POC),
+anne-sophie.desgouilles@iqvia.com,
+marcela.negrolemos@iqvia.com || 10036 || Enrolled || SWITCH COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,"BO42353 || France || Julien Hogan || 337174 || Hôpital Robert Debré; Nephrologie pediatrique || Active || wojciech.wawro2@iqvia.com (POC),
+anne-sophie.desgouilles@iqvia.com,
+anju.khedar@businesspartner.roche.com,
+sampada.mahajan@iqvia.com,
+rohit.mahadev@iqvia.com,
+rossella.stefani@iqvia.com,
+marcela.negrolemos@iqvia.com,
+maxence.bataille@roche.com || 10036 || Enrolled || SWITCH COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,"BO42353 || France || Laurent Mesnard || 337175 || Hopital Tenon; Service SINRA || Active || anju.khedar@businesspartner.roche.com,
+rohit.mahadev@iqvia.com,
+maxence.bataille@roche.com,
+rossella.stefani@iqvia.com,
+sampada.mahajan@iqvia.com,
+wojciech.wawro2@iqvia.com (POC),
+anne-sophie.desgouilles@iqvia.com,
+marcela.negrolemos@iqvia.com || 10028 || Enrolled || SWITCH COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,"BO42353 || France || Laurent Mesnard || 337175 || Hopital Tenon; Service SINRA || Active || wojciech.wawro2@iqvia.com (POC),
+anne-sophie.desgouilles@iqvia.com,
+anju.khedar@businesspartner.roche.com,
+sampada.mahajan@iqvia.com,
+rohit.mahadev@iqvia.com,
+rossella.stefani@iqvia.com,
+marcela.negrolemos@iqvia.com,
+maxence.bataille@roche.com || 10028 || Enrolled || SWITCH COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,"BO42353 || France || Moglie Le Quintrec || 337179 || HOPITAL LAPEYRONIE; NEPHROLOGIE || Active || anju.khedar@businesspartner.roche.com,
+rohit.mahadev@iqvia.com,
+maxence.bataille@roche.com,
+rossella.stefani@iqvia.com,
+sampada.mahajan@iqvia.com,
+wojciech.wawro2@iqvia.com (POC),
+anne-sophie.desgouilles@iqvia.com,
+marcela.negrolemos@iqvia.com || 10026 || Enrolled || SWITCH COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,"BO42353 || France || Moglie Le Quintrec || 337179 || HOPITAL LAPEYRONIE; NEPHROLOGIE || Active || wojciech.wawro2@iqvia.com (POC),
+anne-sophie.desgouilles@iqvia.com,
+anju.khedar@businesspartner.roche.com,
+sampada.mahajan@iqvia.com,
+rohit.mahadev@iqvia.com,
+rossella.stefani@iqvia.com,
+marcela.negrolemos@iqvia.com,
+maxence.bataille@roche.com || 10026 || Enrolled || SWITCH COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,"BO42353 || Germany || Anja Büscher || 339683 || Universitätsklinikum Essen; Klinik für Kinder- und Jugendmedizin Pädiatrie II || Active || anju.khedar@businesspartner.roche.com,
+claude.dumais-huber@roche.com,
+sampada.mahajan@iqvia.com,
+petra.angeli-reiter@iqvia.com,
+rohit.mahadev@iqvia.com,
+wojciech.wawro2@iqvia.com (POC),
+gabriela.geraldessoler@iqvia.com,
+cordula.gorny@roche.com,
+rossella.stefani@iqvia.com,
+saskia.hagstotz@iqvia.com || 10073 || Enrolled || SWITCH COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,"BO42353 || Germany || Anja Büscher || 339683 || Universitätsklinikum Essen; Klinik für Kinder- und Jugendmedizin Pädiatrie II || Active || anju.khedar@businesspartner.roche.com,
+saskia.hagstotz@iqvia.com,
+cordula.gorny@roche.com,
+rossella.stefani@iqvia.com,
+claude.dumais-huber@roche.com,
+sampada.mahajan@iqvia.com,
+petra.angeli-reiter@iqvia.com,
+rohit.mahadev@iqvia.com,
+wojciech.wawro2@iqvia.com (POC),
+gabriela.geraldessoler@iqvia.com || 10073 || Enrolled || SWITCH COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,"BO42353 || Germany || Anja Gäckler || 339854 || Klinik für Nephrologie des Universitätsklinikum Essen; Klinik für Infektiologie - MFZ || Active || anju.khedar@businesspartner.roche.com,
+claude.dumais-huber@roche.com,
+sampada.mahajan@iqvia.com,
+petra.angeli-reiter@iqvia.com,
+rohit.mahadev@iqvia.com,
+wojciech.wawro2@iqvia.com (POC),
+gabriela.geraldessoler@iqvia.com,
+cordula.gorny@roche.com,
+rossella.stefani@iqvia.com,
+saskia.hagstotz@iqvia.com || 10012 || Enrolled || NAIVE COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,"BO42353 || Germany || Anja Gäckler || 339854 || Klinik für Nephrologie des Universitätsklinikum Essen; Klinik für Infektiologie - MFZ || Active || anju.khedar@businesspartner.roche.com,
+saskia.hagstotz@iqvia.com,
+cordula.gorny@roche.com,
+rossella.stefani@iqvia.com,
+claude.dumais-huber@roche.com,
+sampada.mahajan@iqvia.com,
+petra.angeli-reiter@iqvia.com,
+rohit.mahadev@iqvia.com,
+wojciech.wawro2@iqvia.com (POC),
+gabriela.geraldessoler@iqvia.com || 10012 || Enrolled || NAIVE COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,"BO42353 || Germany || Kai Schmidt-Ott || 339853 || Medizinische Hochschule Hannover; Klinik für Nieren- und Hochdruckerkrankungen || Active || anju.khedar@businesspartner.roche.com,
+claude.dumais-huber@roche.com,
+sampada.mahajan@iqvia.com,
+petra.angeli-reiter@iqvia.com,
+rohit.mahadev@iqvia.com,
+wojciech.wawro2@iqvia.com (POC),
+gabriela.geraldessoler@iqvia.com,
+cordula.gorny@roche.com,
+rossella.stefani@iqvia.com,
+saskia.hagstotz@iqvia.com || 10031 || Enrolled || SWITCH COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,0,1,1,"BO42353 || Germany || Kai Schmidt-Ott || 339853 || Medizinische Hochschule Hannover; Klinik für Nieren- und Hochdruckerkrankungen || Active || anju.khedar@businesspartner.roche.com,
+claude.dumais-huber@roche.com,
+sampada.mahajan@iqvia.com,
+petra.angeli-reiter@iqvia.com,
+rohit.mahadev@iqvia.com,
+wojciech.wawro2@iqvia.com (POC),
+gabriela.geraldessoler@iqvia.com,
+cordula.gorny@roche.com,
+rossella.stefani@iqvia.com,
+saskia.hagstotz@iqvia.com || 10032 || Enrolled || SWITCH COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,"BO42353 || Germany || Kai Schmidt-Ott || 339853 || Medizinische Hochschule Hannover; Klinik für Nieren- und Hochdruckerkrankungen || Active || anju.khedar@businesspartner.roche.com,
+saskia.hagstotz@iqvia.com,
+cordula.gorny@roche.com,
+rossella.stefani@iqvia.com,
+claude.dumais-huber@roche.com,
+sampada.mahajan@iqvia.com,
+petra.angeli-reiter@iqvia.com,
+rohit.mahadev@iqvia.com,
+wojciech.wawro2@iqvia.com (POC),
+gabriela.geraldessoler@iqvia.com || 10031 || Enrolled || SWITCH COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,FAIL,Row appears different number of times,1,0,-1,"BO42353 || Germany || Kai Schmidt-Ott || 339853 || Medizinische Hochschule Hannover; Klinik für Nieren- und Hochdruckerkrankungen || Active || anju.khedar@businesspartner.roche.com,
+saskia.hagstotz@iqvia.com,
+cordula.gorny@roche.com,
+rossella.stefani@iqvia.com,
+claude.dumais-huber@roche.com,
+sampada.mahajan@iqvia.com,
+petra.angeli-reiter@iqvia.com,
+rohit.mahadev@iqvia.com,
+wojciech.wawro2@iqvia.com (POC),
+gabriela.geraldessoler@iqvia.com || 10032 || Enrolled || SWITCH COHORT || <NULL> || <NULL>",,,2026-09-07 11:43:15
+BO42353,SUBJECTS,ROW_DIFFERENCE,INFO,Only first 50 differences written to CSV,,,,,,,2026-09-07 11:43:15
+BO42353,SUBJECTS,OVERALL_RESULT,FAIL,Old and new query results do not match,,,,,,,2026-09-07 11:43:15
+BO42353,TREND_AUDIT,OLD_QUERY_EXECUTION,PASS,Old query executed successfully,,,,,0.3621,,2026-09-07 11:43:16
+BO42353,TREND_AUDIT,NEW_QUERY_EXECUTION,PASS,New query executed successfully,,,,,,0.3535,2026-09-07 11:43:16
+BO42353,TREND_AUDIT,EXECUTION_TIME,INFO,Improvement percentage: 2.38%,0.3621,0.3535,2.38%,,0.3621,0.3535,2026-09-07 11:43:16
+BO42353,TREND_AUDIT,ROW_COUNT_CHECK,PASS,Row counts match,0,0,0,,,,2026-09-07 11:43:16
+BO42353,TREND_AUDIT,COLUMN_COUNT_CHECK,PASS,Column counts match,7,7,0,,,,2026-09-07 11:43:16
+BO42353,TREND_AUDIT,COLUMN_NAME_CHECK,PASS,Column names and order match,"UNIQUE_ID, UUID_STR, STUDY, CCOD, RUN_DATE, USER, RUN_TIMESTAMP","UNIQUE_ID, UUID_STR, STUDY, CCOD, RUN_DATE, USER, RUN_TIMESTAMP",,,,,2026-09-07 11:43:16
+BO42353,TREND_AUDIT,FULL_DATA_CHECK,PASS,Full row values and duplicate counts match,,,,,,,2026-09-07 11:43:16
+BO42353,TREND_AUDIT,OVERALL_RESULT,PASS,Old and new query results match,,,,,,,2026-09-07 11:43:16
+BO42353,TREND_DETAIL,OLD_QUERY_EXECUTION,PASS,Old query executed successfully,,,,,0.3247,,2026-09-07 11:43:17
+BO42353,TREND_DETAIL,NEW_QUERY_EXECUTION,PASS,New query executed successfully,,,,,,0.7246,2026-09-07 11:43:17
+BO42353,TREND_DETAIL,EXECUTION_TIME,INFO,Improvement percentage: -123.16%,0.3247,0.7246,-123.16%,,0.3247,0.7246,2026-09-07 11:43:17
+BO42353,TREND_DETAIL,ROW_COUNT_CHECK,PASS,Row counts match,0,0,0,,,,2026-09-07 11:43:17
+BO42353,TREND_DETAIL,COLUMN_COUNT_CHECK,PASS,Column counts match,22,22,0,,,,2026-09-07 11:43:17
+BO42353,TREND_DETAIL,COLUMN_NAME_CHECK,PASS,Column names and order match,"UNIQUE_ID, STUDY, COUNTRY, SITE_NAME, SITE_NUMBER, TOTAL_NUMBER_OF_SITES, TOTAL_NUMBER_OF_PATIENTS, OPEN_QUERIES, ANSWERED_QUERIES, UNENTERED_PAGES, OVERDUE_VISITS, MISSING_LAB_NAMES, MISSING_LAB_RANGES, PROTOCOL_DEVIATION_OPEN_QUERIES, PROTOCOL_DEVIATION_ANSWERED_QUERIES, PROTOCOL_DEVIATION_CLOSED_QUERIES, NON_CONFORMANT_FIELDS, INACTIVATED_PAGES_WITH_DATA, OUTSTANDING_SDV, CCOD, RUN_DATE, USER","UNIQUE_ID, STUDY, COUNTRY, SITE_NAME, SITE_NUMBER, TOTAL_NUMBER_OF_SITES, TOTAL_NUMBER_OF_PATIENTS, OPEN_QUERIES, ANSWERED_QUERIES, UNENTERED_PAGES, OVERDUE_VISITS, MISSING_LAB_NAMES, MISSING_LAB_RANGES, PROTOCOL_DEVIATION_OPEN_QUERIES, PROTOCOL_DEVIATION_ANSWERED_QUERIES, PROTOCOL_DEVIATION_CLOSED_QUERIES, NON_CONFORMANT_FIELDS, INACTIVATED_PAGES_WITH_DATA, OUTSTANDING_SDV, CCOD, RUN_DATE, USER",,,,,2026-09-07 11:43:17
+BO42353,TREND_DETAIL,FULL_DATA_CHECK,PASS,Full row values and duplicate counts match,,,,,,,2026-09-07 11:43:17
+BO42353,TREND_DETAIL,OVERALL_RESULT,PASS,Old and new query results match,,,,,,,2026-09-07 11:43:17
+BO42353,REFRESH_DATA,OLD_QUERY_EXECUTION,PASS,Old query executed successfully,,,,,0.6829,,2026-09-07 11:43:18
+BO42353,REFRESH_DATA,NEW_QUERY_EXECUTION,PASS,New query executed successfully,,,,,,0.5799,2026-09-07 11:43:18
+BO42353,REFRESH_DATA,EXECUTION_TIME,INFO,Improvement percentage: 15.08%,0.6829,0.5799,15.08%,,0.6829,0.5799,2026-09-07 11:43:18
+BO42353,REFRESH_DATA,ROW_COUNT_CHECK,PASS,Row counts match,1,1,0,,,,2026-09-07 11:43:18
+BO42353,REFRESH_DATA,COLUMN_COUNT_CHECK,PASS,Column counts match,1,1,0,,,,2026-09-07 11:43:18
+BO42353,REFRESH_DATA,COLUMN_NAME_CHECK,PASS,Column names and order match,REFRESH_DATE,REFRESH_DATE,,,,,2026-09-07 11:43:18
+BO42353,REFRESH_DATA,FULL_DATA_CHECK,PASS,Full row values and duplicate counts match,,,,,,,2026-09-07 11:43:18
+BO42353,REFRESH_DATA,OVERALL_RESULT,PASS,Old and new query results match,,,,,,,2026-09-07 11:43:18
+BO42353,LAST_AUDIT_DATA,OLD_QUERY_EXECUTION,PASS,Old query executed successfully,,,,,14.2783,,2026-09-07 11:43:44
+BO42353,LAST_AUDIT_DATA,NEW_QUERY_EXECUTION,PASS,New query executed successfully,,,,,,11.4573,2026-09-07 11:43:44
+BO42353,LAST_AUDIT_DATA,EXECUTION_TIME,INFO,Improvement percentage: 19.76%,14.2783,11.4573,19.76%,,14.2783,11.4573,2026-09-07 11:43:44
+BO42353,LAST_AUDIT_DATA,ROW_COUNT_CHECK,PASS,Row counts match,1,1,0,,,,2026-09-07 11:43:44
+BO42353,LAST_AUDIT_DATA,COLUMN_COUNT_CHECK,PASS,Column counts match,1,1,0,,,,2026-09-07 11:43:44
+BO42353,LAST_AUDIT_DATA,COLUMN_NAME_CHECK,PASS,Column names and order match,LAST_AUDIT_DATE,LAST_AUDIT_DATE,,,,,2026-09-07 11:43:44
+BO42353,LAST_AUDIT_DATA,FULL_DATA_CHECK,PASS,Full row values and duplicate counts match,,,,,,,2026-09-07 11:43:44
+BO42353,LAST_AUDIT_DATA,OVERALL_RESULT,PASS,Old and new query results match,,,,,,,2026-09-07 11:43:44
