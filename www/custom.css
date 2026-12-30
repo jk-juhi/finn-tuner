@@ -1,0 +1,841 @@
+/* ================================================================
+   FINN-Tuner — Master Theme
+   All colours driven by CSS variables for live theme switching
+   ================================================================ */
+
+:root {
+  /* ── Neutrals, geometry, motion ─────────────────────────────────────────── */
+  --navy:          #0F2E3A;
+  --eco-green:     #9CE3BC;
+  --bg:            #EEF8FA;
+  --card:          #FFFFFF;
+  --text:          #142F3A;
+  --muted:         #5C7480;
+  --border:        #DDECEF;
+  /* --sidebar-bg / --sidebar-line / --wash-1 / --wash-2 are set per theme
+     below. The rail is deliberately darker than both the page and the cards,
+     so it reads as its own surface rather than blending into the page. */
+  --shadow:        0 8px 24px rgba(6,59,92,0.07);
+  --shadow-hover:  0 16px 40px rgba(6,59,92,0.13);
+  --radius:        22px;
+  --radius-sm:     14px;
+  --sidebar-w:     262px;
+  --tr:            0.2s cubic-bezier(0.4,0,0.2,1);
+
+  /* ── Type scale ─────────────────────────────────────────────────────────────
+     One ladder for the whole app. The sidebar and headings sit deliberately
+     above the page body, which is the usual dashboard hierarchy: navigation and
+     titles read first, dense content reads second.                            */
+  --fs-micro:  0.74rem;   /* captions, chips, table headers   */
+  --fs-small:  0.82rem;   /* secondary text, subtexts         */
+  --fs-body:   0.9rem;    /* page body, tables                */
+  --fs-nav:    1rem;      /* sidebar links — bigger than body */
+  --fs-card:   1.08rem;   /* panel headers                    */
+  --fs-lead:   1.25rem;   /* section leads                    */
+  --fs-title:  1.8rem;    /* page title                       */
+}
+
+/* ── Themes ───────────────────────────────────────────────────────────────────
+   Set with data-theme on <html>; the mint theme is the default. The palette is
+   pastel throughout: every surface in the app is a soft tint, and the only
+   saturated values left are the inks, because text has to stay readable.
+
+   Each theme ships three steps:
+     --accent       the pastel itself — washes, borders, soft fills
+     --accent-deep  one step down, the far end of the button gradients
+     --accent-ink   a deep step of the same hue for TEXT, and for any label
+                    sitting on --accent or --accent-deep          >= 4.5:1
+
+   The old palette put white text on a saturated fill. Pastels cannot carry
+   white text at any usable contrast, so the relationship is inverted: the fill
+   is pale and the text on it is the ink. Measured worst case in the set is
+   4.73:1 (blossom ink on blossom deep), against a 4.5:1 floor.
+
+   A theme also sets its sidebar tint and the two page washes, so switching
+   changes the whole surface rather than just the buttons.                     */
+:root,
+:root[data-theme="green"] {                 /* Mint    — ink 10.14:1 on white */
+  --accent:       #B5E6DA;
+  --accent-deep:  #95D8C7;
+  --accent-ink:   #0A4A42;
+  --accent-light: rgba(181,230,218,0.34);
+  --accent-glow:  rgba(149,216,199,0.40);
+  --sidebar-bg:   #E2F2EE;
+  --sidebar-line: #CBE7E0;
+  --wash-1:       rgba(167,226,238,0.34);
+  --wash-2:       rgba(186,235,206,0.30);
+}
+:root[data-theme="blue"] {                  /* Sky     — ink  9.55:1 on white */
+  --accent:       #B7DDF2;
+  --accent-deep:  #95CAE8;
+  --accent-ink:   #0F4A68;
+  --accent-light: rgba(183,221,242,0.36);
+  --accent-glow:  rgba(149,202,232,0.40);
+  --sidebar-bg:   #E1EEF7;
+  --sidebar-line: #C8E0EF;
+  --wash-1:       rgba(183,221,242,0.38);
+  --wash-2:       rgba(197,223,245,0.32);
+}
+
+/* Blossom — the one deliberately multi-hue theme. Blush carries the text and
+   buttons (the only two roles with a contrast gate); the reef's butter, aqua
+   and green appear in the page washes and the decorative card blobs, where
+   nothing sits on top of them. That is the whole trick: it reads colourful
+   while every legibility-critical surface still uses the measured blush ink. */
+:root[data-theme="coral"] {                 /* Blossom — ink  8.32:1 on white */
+  --accent:       #FAD0C3;
+  --accent-deep:  #F5B4A3;
+  --accent-ink:   #87331F;
+  --accent-light: rgba(250,208,195,0.38);
+  --accent-glow:  rgba(245,180,163,0.42);
+  --sidebar-bg:   #FBEAE2;
+  --sidebar-line: #F2D5C9;
+  --wash-1:       rgba(248,220,168,0.38);   /* butter, top right   */
+  --wash-2:       rgba(155,220,216,0.32);   /* reef aqua, bottom left */
+  --reef-1:       #F8DCA8;
+  --reef-2:       #9BDCD8;
+  --reef-3:       #B9E3B3;
+  --reef-4:       #F7BDB8;
+}
+
+/* The decorative blobs in the corner of each KPI card. Every theme keeps a
+   varied set; the reef just swaps in its own hues. Purely decorative — no text
+   ever sits on them, which is why they carry no contrast requirement. */
+:root[data-theme="coral"] .metric-card-green::after  { background: var(--reef-3); }
+:root[data-theme="coral"] .metric-card-aqua::after   { background: var(--reef-2); }
+:root[data-theme="coral"] .metric-card-blue::after   { background: var(--reef-1); }
+:root[data-theme="coral"] .metric-card-purple::after { background: var(--reef-4); }
+:root[data-theme="coral"] .metric-card-teal::after   { background: var(--reef-2); }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  min-height: 100%; margin: 0; padding: 0;
+  /* Both washes are theme variables, so the page surface changes with the
+     theme — this is what carries the reef's yellow and aqua. */
+  background:
+    radial-gradient(circle at top right,  var(--wash-1), transparent 32%),
+    radial-gradient(circle at bottom left, var(--wash-2), transparent 30%),
+    var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.container-fluid { padding: 0 !important; }
+a { text-decoration: none !important; }
+
+/* ── Toast ──────────────────────────────────────────────────────── */
+.finn-toast {
+  position: fixed; top: 20px; left: 50%;
+  transform: translateX(-50%) translateY(-80px);
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+  color: var(--accent-ink); padding: 10px 24px; border-radius: 999px;
+  font-weight: 600; font-size: 0.86rem;
+  box-shadow: 0 12px 32px rgba(6,59,92,0.22);
+  z-index: 99999; pointer-events: none; opacity: 0;
+  transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), opacity 0.3s ease;
+}
+.finn-toast.toast-show {
+  transform: translateX(-50%) translateY(0); opacity: 1;
+}
+
+/* ── App shell ──────────────────────────────────────────────────── */
+.app-shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+  min-height: 100vh;
+}
+
+/* ── Sidebar ────────────────────────────────────────────────────── */
+.sidebar {
+  background: rgba(255,255,255,0.96);
+  border-right: 1px solid var(--border);
+  padding: 24px 16px;
+  box-shadow: 6px 0 24px rgba(6,59,92,0.04);
+  display: flex; flex-direction: column;
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+}
+.brand-box {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 28px;
+}
+.brand-icon {
+  width: 44px; height: 44px; border-radius: 14px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; box-shadow: 0 8px 20px var(--accent-glow); flex-shrink: 0;
+}
+.brand-title  { font-size: 1rem; font-weight: 600; color: var(--navy); letter-spacing: 0.05em; }
+.brand-subtitle { font-size: 0.7rem; color: var(--muted); font-weight: 700; }
+
+.sidebar-section-title {
+  color: #94A3B8; text-transform: uppercase;
+  font-size: 0.67rem; font-weight: 600; letter-spacing: 0.1em; margin-bottom: 8px;
+}
+.sidebar-link {
+  display: flex !important; align-items: center; gap: 10px;
+  padding: 10px 12px; margin-bottom: 3px;
+  color: var(--muted) !important;
+  border-radius: var(--radius-sm); font-weight: 600; font-size: 0.9rem;
+  transition: all var(--tr); border: 1px solid transparent; position: relative;
+}
+.sidebar-link:hover {
+  color: var(--navy) !important; background: var(--accent-light); transform: translateX(3px);
+}
+.sidebar-link.active {
+  color: var(--navy) !important; background: var(--accent-light);
+  border-color: rgba(0,168,150,0.2); box-shadow: 0 4px 14px var(--accent-glow);
+}
+.sidebar-link.active::before {
+  content: ""; position: absolute; left: 0; top: 18%; height: 64%;
+  width: 3px; border-radius: 0 4px 4px 0; background: var(--accent);
+}
+.nav-icon { width: 20px; text-align: center; }
+.sidebar-spacer { flex: 1; }
+
+/* ── Topbar ─────────────────────────────────────────────────────── */
+.main-area {
+  padding: 28px 28px 48px; min-width: 0; display: flex; flex-direction: column;
+}
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 20px; gap: 12px; flex-wrap: wrap;
+}
+.breadcrumb-text { color: var(--muted); font-size: 0.74rem; font-weight: 600; margin-bottom: 3px; }
+.page-title {
+  font-size: clamp(1.5rem, 2.6vw, 1.95rem);
+  font-weight: 700; color: var(--navy); letter-spacing: -0.03em;
+}
+.topbar-right { display: flex; align-items: center; gap: 10px; }
+.topbar-greeting { font-size: 0.84rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.topbar-greeting strong { color: var(--navy); }
+
+.finn-topbar-btn {
+  border: none !important; border-radius: 999px !important;
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep)) !important;
+  color: var(--accent-ink) !important; font-weight: 650 !important; height: 40px;
+  padding: 0 16px !important; box-shadow: 0 8px 22px var(--accent-glow) !important;
+  transition: transform var(--tr), filter var(--tr) !important;
+}
+.finn-topbar-btn:hover { transform: translateY(-2px) !important; filter: brightness(1.06) !important; }
+
+/* ── Page content ───────────────────────────────────────────────── */
+.dashboard-content { display: flex; flex-direction: column; gap: 15px; flex: 1; }
+.section-eyebrow {
+  color: var(--accent-ink); text-transform: uppercase;
+  letter-spacing: 0.08em; font-size: 0.7rem; font-weight: 700; margin-bottom: 4px;
+}
+
+/* ── KPI grid ───────────────────────────────────────────────────── */
+.kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 13px; }
+
+.metric-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 17px 19px; box-shadow: var(--shadow);
+  display: flex; align-items: center; gap: 13px;
+  min-height: 112px; position: relative; overflow: hidden;
+  transition: transform var(--tr), box-shadow var(--tr);
+}
+.metric-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+.metric-card::after {
+  content: ""; position: absolute; right: -26px; top: -26px;
+  width: 85px; height: 85px; border-radius: 50%; opacity: 0.45; pointer-events: none;
+}
+.metric-card-green::after  { background: var(--eco-green); }
+.metric-card-aqua::after   { background: var(--accent); }
+.metric-card-blue::after   { background: #8FD9EA; }
+.metric-card-purple::after { background: #CBB8F7; }
+.metric-card-teal::after   { background: #9BDCD8; }
+
+.metric-card-icon {
+  width: 48px; height: 48px; border-radius: 15px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+  background: var(--accent-light);
+}
+.metric-card-body { min-width: 0; }
+.metric-label  { color: var(--muted); font-size: 0.81rem; font-weight: 600; margin-bottom: 3px; white-space: nowrap; }
+.metric-value  { color: var(--navy); font-weight: 700; font-size: clamp(1.25rem,1.9vw,1.75rem); line-height: 1.05; white-space: nowrap; }
+.metric-subtext { color: #94A3B8; font-size: 0.76rem; font-weight: 700; margin-top: 3px; }
+
+@keyframes kpi-pop {
+  0%   { transform: scale(0.88); opacity: 0.5; }
+  60%  { transform: scale(1.04); }
+  100% { transform: scale(1);    opacity: 1;   }
+}
+.metric-value.kpi-pop { animation: kpi-pop 0.42s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+
+/* ── Summary card ───────────────────────────────────────────────── */
+.summary-card {
+  background: linear-gradient(135deg, rgba(255,255,255,0.97), rgba(239,253,250,0.97));
+  border: 1px solid var(--border); border-radius: 24px; padding: 22px;
+  box-shadow: var(--shadow); display: flex;
+  justify-content: space-between; align-items: flex-start; gap: 18px;
+}
+.summary-left { flex: 1; }
+.summary-left h3 { font-weight: 700; color: var(--navy); margin-bottom: 7px; font-size: 1.2rem; }
+.summary-left .shiny-text-output { color: var(--text); font-weight: 600; line-height: 1.6; font-size: 0.9rem; }
+.trend-sparkline-wrap {
+  margin-top: 14px;
+  background: linear-gradient(135deg, rgba(0,180,216,0.06), rgba(0,168,150,0.07));
+  border: 1px solid rgba(0,168,150,0.14); border-radius: var(--radius-sm); padding: 11px 13px 5px;
+}
+.trend-label { font-size: 0.76rem; font-weight: 600; color: var(--muted); margin-bottom: 3px; }
+.summary-badge {
+  width: 150px; min-height: 135px; border-radius: 22px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+  color: var(--accent-ink); display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  box-shadow: 0 12px 28px var(--accent-glow); text-align: center; flex-shrink: 0;
+}
+.summary-badge-value { font-size: 1.8rem; font-weight: 700; line-height: 1; }
+.summary-badge-label { margin-top: 6px; max-width: 105px; font-size: 0.74rem; font-weight: 600; }
+
+/* ── Summary card inner layout (fixes overflow) ─────── */
+.summary-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.summary-inner .summary-left {
+  flex: 1;
+  min-width: 0;       /* ← prevents text from blowing out the card */
+}
+.summary-inner .summary-left h3 {
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 7px;
+  font-size: 1.2rem;
+}
+.summary-inner .summary-left .shiny-text-output {
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.6;
+  font-size: 0.9rem;
+  white-space: normal;
+  word-break: break-word;   /* ← long study names won't overflow */
+}
+.summary-inner .summary-badge {
+  width: 150px;
+  min-height: 135px;
+  flex-shrink: 0;    /* ← badge never squishes */
+}
+
+/* ── Panel cards ────────────────────────────────────────────────── */
+.two-col-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 15px; align-items: start; }
+.panel-card, .page-intro-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow); padding: 19px; overflow: hidden;
+}
+.panel-header { font-size: 0.96rem; font-weight: 700; color: var(--navy); margin-bottom: 13px; }
+.page-intro-card h3 { color: var(--navy); font-weight: 700; margin-bottom: 5px; font-size: 1.15rem; }
+.page-intro-card p  { color: var(--muted); font-size: 0.88rem; font-weight: 600; margin: 0; }
+
+/* ── Impact table ───────────────────────────────────────────────── */
+.impact-header {
+  display: grid; grid-template-columns: 1.2fr 1fr 1fr 1.5fr 0.8fr;
+  padding: 7px 13px; color: #94A3B8; font-weight: 700;
+  font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em;
+}
+.impact-row {
+  display: grid; grid-template-columns: 1.2fr 1fr 1fr 1.5fr 0.8fr;
+  align-items: center; gap: 7px; background: #fff;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 13px; margin-bottom: 7px;
+  box-shadow: 0 3px 10px rgba(6,59,92,0.04);
+  transition: transform var(--tr), box-shadow var(--tr);
+}
+.impact-row:hover { transform: translateY(-2px); box-shadow: 0 7px 18px rgba(6,59,92,0.09); }
+.impact-cell { min-width: 0; }
+.impact-metric { font-weight: 700; color: var(--navy); font-size: 0.9rem; }
+.impact-label-mobile { display: none; color: var(--muted); font-size: 0.76rem; font-weight: 600; margin-right: 4px; }
+.impact-value-before { color: #A8382E; font-weight: 600; font-size: 0.9rem; }
+.impact-value-after  { color: #166534; font-weight: 600; font-size: 0.9rem; }
+.impact-badge {
+  display: inline-block; border-radius: 999px; padding: 5px 10px;
+  font-weight: 700; font-size: 0.78rem; white-space: nowrap;
+}
+.impact-badge.green  { background: #DCFCE7; color: #166534; }
+.impact-badge.aqua   { background: #CCFBF1; color: #0F766E; }
+.impact-badge.blue   { background: #DBEAFE; color: #1E40AF; }
+.impact-badge.purple { background: #EDE9FE; color: #5B21B6; }
+.impact-reduction { font-weight: 700; color: var(--accent-ink); font-size: 0.9rem; }
+
+/* ── Snapshot ───────────────────────────────────────────────────── */
+.snapshot-stack { display: flex; flex-direction: column; gap: 9px; }
+.snapshot-item {
+  background: var(--accent-light);
+  border: 1px solid var(--sidebar-line); border-radius: var(--radius-sm);
+  padding: 12px 14px; transition: transform var(--tr);
+}
+.snapshot-item:hover { transform: translateX(3px); }
+.snapshot-item span  { display: block; color: var(--muted); font-size: 0.76rem; font-weight: 600; margin-bottom: 4px; }
+.snapshot-item strong { color: var(--navy); font-size: 0.9rem; }
+
+/* ── Filter bar ─────────────────────────────────────────────────── */
+.filter-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; flex-wrap: wrap; background: var(--card);
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 11px 15px; box-shadow: var(--shadow);
+}
+.filter-bar-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.filter-label { font-size: 0.78rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.filter-pill {
+  border: 1px solid var(--border) !important; border-radius: 999px !important;
+  padding: 4px 12px !important; font-size: 0.78rem !important;
+  font-weight: 600 !important; color: var(--muted) !important;
+  background: #fff !important; transition: all var(--tr) !important; box-shadow: none !important;
+}
+.filter-pill:hover { border-color: var(--accent) !important; color: var(--accent-ink) !important; }
+.filter-pill.active-pill {
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep)) !important;
+  color: var(--accent-ink) !important; border-color: transparent !important;
+  box-shadow: 0 4px 12px var(--accent-glow) !important;
+}
+/* Filter-bar dropdowns. These are the first selectInput()s in the app, so the
+   Bootstrap form-group margin and label still need zeroing out — otherwise the
+   selects sit lower than the pills next to them. Rules cover both the selectize
+   widget and a plain <select>, since selectize is skippable per-input. */
+.filter-select .form-group,
+.filter-select .shiny-input-container { margin-bottom: 0 !important; }
+.filter-select label { display: none !important; }
+.filter-select .selectize-input,
+.filter-select select {
+  border: 1px solid var(--border) !important; border-radius: 999px !important;
+  padding: 4px 12px !important; font-size: 0.78rem !important;
+  font-weight: 600 !important; color: var(--navy) !important;
+  background: #fff !important; box-shadow: none !important;
+  min-height: 0 !important; line-height: 1.55 !important;
+  transition: border-color var(--tr) !important;
+}
+.filter-select .selectize-input:hover,
+.filter-select .selectize-input.focus,
+.filter-select select:hover { border-color: var(--accent) !important; }
+.filter-select .selectize-dropdown {
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  font-size: 0.78rem; box-shadow: var(--shadow); overflow: hidden;
+}
+.filter-select .selectize-dropdown .active {
+  background: var(--accent-light); color: var(--accent-ink);
+}
+
+/* Provenance line between a panel header and its table — says which grain the
+   numbers are on, or that a study has no query detail yet. */
+.grain-note { font-size: 0.76rem; color: var(--muted); line-height: 1.5; margin: -6px 0 12px; }
+.grain-note-warn { color: #B45309; font-weight: 600; }
+
+.download-btn {
+  border: 1px solid var(--border) !important; border-radius: 999px !important;
+  padding: 5px 14px !important; font-size: 0.8rem !important; font-weight: 650 !important;
+  color: var(--navy) !important; background: #fff !important;
+  box-shadow: 0 3px 10px rgba(6,59,92,0.06) !important; transition: all var(--tr) !important; white-space: nowrap;
+}
+.download-btn:hover { background: var(--accent) !important; color: var(--accent-ink) !important; border-color: var(--accent-deep) !important; }
+
+/* ── Sustainability ──────────────────────────────────────────────── */
+.sust-note-card p { color: var(--muted); font-weight: 600; line-height: 1.6; font-size: 0.88rem; }
+.equiv-block {
+  margin-top: 16px;
+  background: linear-gradient(135deg, rgba(34,197,94,0.08), rgba(0,168,150,0.09));
+  border: 1px solid rgba(34,197,94,0.18); border-radius: var(--radius-sm); padding: 14px;
+}
+.equiv-title { font-weight: 600; color: var(--navy); font-size: 0.86rem; margin-bottom: 10px; }
+.equiv-item  { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.equiv-icon  { font-size: 1.1rem; }
+.equiv-text  { color: var(--muted); font-weight: 700; font-size: 0.83rem; }
+.green-pill  {
+  display: inline-block; margin-top: 12px; border-radius: 999px;
+  padding: 6px 13px; background: #DCFCE7; color: #166534; font-weight: 700; font-size: 0.78rem;
+}
+
+/* ── Methodology ────────────────────────────────────────────────── */
+.methodology-wrap { display: flex; flex-direction: column; gap: 13px; max-width: 960px; }
+.formula-block {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+}
+.formula-title {
+  font-size: 0.97rem; font-weight: 700; color: var(--navy);
+  margin-bottom: 13px; padding-bottom: 9px; border-bottom: 1px solid var(--border);
+}
+.formula-equation {
+  background: #F1F9FA; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 11px 15px; font-family: "Fira Code","Courier New",monospace;
+  font-size: 0.86rem; color: var(--navy); margin-bottom: 8px; overflow-x: auto; white-space: pre;
+}
+.formula-equation-total {
+  background: linear-gradient(135deg, rgba(0,168,150,0.08), rgba(0,180,216,0.08));
+  border-color: rgba(0,168,150,0.22); font-weight: 700;
+}
+.formula-constants { margin-top: 12px; display: flex; flex-direction: column; gap: 7px; }
+.const-item { display: flex; gap: 10px; align-items: baseline; font-size: 0.85rem; }
+.const-key  { font-weight: 600; color: var(--accent-ink); white-space: nowrap; min-width: 170px; flex-shrink: 0; }
+.const-val  { color: var(--muted); font-weight: 600; line-height: 1.5; }
+.const-val a { color: var(--accent-ink); font-weight: 600; text-decoration: underline !important; }
+
+.wh-table { display: flex; flex-direction: column; gap: 3px; }
+.wh-row {
+  display: grid; grid-template-columns: 1.2fr 1fr 1fr 2fr;
+  gap: 7px; padding: 9px 13px; border-radius: var(--radius-sm);
+  align-items: center; font-size: 0.84rem;
+}
+.wh-header {
+  background: #F1F9FA; font-weight: 700; color: var(--navy);
+  font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.06em;
+}
+.wh-row:not(.wh-header) { background: #fff; border: 1px solid var(--border); transition: background var(--tr); }
+.wh-row:not(.wh-header):hover { background: var(--accent-light); }
+.wh-row-highlight {
+  background: linear-gradient(135deg, rgba(0,168,150,0.08), rgba(0,180,216,0.08)) !important;
+  border-color: rgba(0,168,150,0.2) !important;
+}
+.wh-size    { font-weight: 600; color: var(--navy); }
+.wh-credits { font-weight: 600; color: var(--accent-ink); }
+.wh-note    { color: var(--muted); font-size: 0.8rem; }
+.methodology-notes ul { margin: 0; padding-left: 18px; }
+.methodology-notes li { color: var(--muted); font-size: 0.86rem; font-weight: 600; margin-bottom: 6px; line-height: 1.55; }
+
+/* ── DataTables ──────────────────────────────────────────────────── */
+.dataTables_wrapper { padding: 3px; }
+/* Keep Previous / Next clear of the round FINN button in the bottom-right corner */
+.dataTables_wrapper .dataTables_paginate { padding-right: 76px; }
+table.dataTable { border-collapse: collapse !important; }
+table.dataTable thead th {
+  background: #F1F9FA !important; color: var(--navy) !important;
+  font-weight: 600 !important; border-bottom: 1px solid var(--border) !important; font-size: 0.82rem !important;
+}
+table.dataTable tbody tr:hover td { background: var(--accent-light) !important; }
+table.dataTable tbody td { vertical-align: middle; font-size: 0.84rem; }
+.dataTables_filter input, .dataTables_length select {
+  border-radius: var(--radius-sm) !important; border: 1px solid var(--border) !important;
+  padding: 4px 9px !important; font-size: 0.82rem !important;
+}
+
+/* ── FINN widget ─────────────────────────────────────────────────── */
+.finn-widget {
+  position: fixed; right: 22px; bottom: 22px; z-index: 9999;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
+}
+.finn-toggle {
+  width: 58px; height: 58px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+  box-shadow: 0 12px 32px var(--accent-glow);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  cursor: pointer; user-select: none;
+  transition: transform var(--tr), box-shadow var(--tr);
+  animation: finn-bounce 2.8s ease-in-out infinite;
+}
+.finn-toggle:hover { animation: none; transform: scale(1.1); box-shadow: 0 16px 40px var(--accent-glow); }
+.finn-fish-icon { font-size: 1.55rem; line-height: 1; }
+.finn-label { font-size: 0.55rem; font-weight: 600; color: #fff; letter-spacing: 0.06em; margin-top: 2px; }
+
+@keyframes finn-bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+
+.finn-panel {
+  width: 330px; background: #fff; border: 1px solid var(--border);
+  border-radius: 20px; box-shadow: 0 20px 60px rgba(6,59,92,0.17);
+  display: flex; flex-direction: column; overflow: hidden;
+  transform-origin: bottom right;
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), opacity 0.25s ease;
+}
+.finn-panel-closed { transform: scale(0.72) translateY(28px); opacity: 0; pointer-events: none; }
+.finn-panel-open   { transform: scale(1) translateY(0); opacity: 1; pointer-events: all; }
+
+.finn-panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 13px 15px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+  color: var(--accent-ink); flex-shrink: 0;
+}
+.finn-header-left    { display: flex; align-items: center; gap: 9px; }
+.finn-header-icon    { font-size: 1.35rem; }
+.finn-header-name    { font-weight: 700; font-size: 0.97rem; letter-spacing: 0.04em; }
+.finn-header-tagline { font-size: 0.69rem; font-weight: 700; }
+.finn-close-btn {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: rgba(0,0,0,0.08); display: flex; align-items: center;
+  justify-content: center; cursor: pointer; font-size: 0.8rem; font-weight: 600;
+  transition: background var(--tr);
+}
+.finn-close-btn:hover { background: rgba(0,0,0,0.16); }
+
+.finn-messages {
+  flex: 1; overflow-y: auto; padding: 13px;
+  display: flex; flex-direction: column; gap: 9px;
+  max-height: 300px; min-height: 150px; scroll-behavior: smooth;
+}
+.finn-bubble {
+  max-width: 88%; padding: 8px 12px; border-radius: 15px;
+  font-size: 0.83rem; font-weight: 600; line-height: 1.55;
+  white-space: pre-wrap; word-break: break-word;
+}
+.finn-bubble-user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+  color: var(--accent-ink); border-bottom-right-radius: 3px;
+}
+.finn-bubble-assistant {
+  align-self: flex-start; background: #F8FAFC;
+  border: 1px solid var(--border); color: var(--text); border-bottom-left-radius: 3px;
+}
+.finn-typing {
+  align-self: flex-start; display: flex; gap: 4px; padding: 9px 13px;
+  background: #F8FAFC; border: 1px solid var(--border);
+  border-radius: 15px; border-bottom-left-radius: 3px;
+}
+.finn-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--accent-ink);
+  animation: finn-dot-bounce 1.2s infinite ease-in-out;
+}
+.finn-dot:nth-child(2) { animation-delay: 0.2s; }
+.finn-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes finn-dot-bounce {
+  0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+  40%           { transform: scale(1.2); opacity: 1; }
+}
+
+.finn-suggested-wrap { padding: 0 13px 7px; display: flex; flex-wrap: wrap; gap: 4px; }
+.finn-prompt-btn {
+  border: 1px solid rgba(0,168,150,0.25) !important; border-radius: 999px !important;
+  background: #EFFDFB !important; color: var(--accent-ink) !important;
+  font-size: 0.73rem !important; font-weight: 600 !important;
+  padding: 3px 9px !important; line-height: 1.4 !important;
+  transition: all var(--tr) !important; box-shadow: none !important;
+}
+.finn-prompt-btn:hover { background: var(--accent) !important; color: var(--accent-ink) !important; }
+
+.finn-input-row {
+  display: flex; align-items: center; gap: 7px;
+  padding: 9px 13px; border-top: 1px solid var(--border); flex-shrink: 0;
+}
+.finn-input {
+  flex: 1; border: 1px solid var(--border); border-radius: 999px;
+  padding: 7px 13px; font-size: 0.84rem; font-family: inherit;
+  color: var(--text); background: #F8FAFC; outline: none;
+  transition: border-color var(--tr), box-shadow var(--tr);
+}
+.finn-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); background: #fff; }
+.finn-send-btn {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+  color: var(--accent-ink); display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 0.88rem; box-shadow: 0 4px 12px var(--accent-glow);
+  transition: transform var(--tr), box-shadow var(--tr); flex-shrink: 0;
+}
+.finn-send-btn:hover { transform: scale(1.1); box-shadow: 0 6px 16px var(--accent-glow); }
+
+/* ── Responsive ─────────────────────────────────────────────────── */
+@media (max-width: 1080px) {
+  .app-shell { grid-template-columns: 1fr; }
+  .sidebar {
+    position: relative; height: auto; flex-direction: row;
+    flex-wrap: wrap; align-items: center; gap: 5px; padding: 11px 14px;
+  }
+  .brand-box { margin-bottom: 0; margin-right: 8px; }
+  .sidebar-section-title, .sidebar-spacer { display: none; }
+  .sidebar-link { margin-bottom: 0; }
+  .main-area { padding: 16px 13px 60px; }
+  .topbar { flex-direction: column; align-items: flex-start; }
+  .kpi-grid { grid-template-columns: repeat(2,1fr); }
+  .two-col-grid { grid-template-columns: 1fr; }
+  .summary-card { flex-direction: column; align-items: stretch; }
+  .summary-badge { width: 100%; }
+  .impact-header { display: none; }
+  .impact-row { grid-template-columns: 1fr; gap: 5px; }
+  .impact-label-mobile { display: inline; }
+}
+@media (max-width: 600px) {
+  .kpi-grid { grid-template-columns: 1fr; }
+  .finn-panel { width: calc(100vw - 28px); }
+  .finn-widget { right: 14px; bottom: 14px; }
+}
+/* ── Brand mark ──────────────────────────────────────────────────── */
+/* www/finn-logo.png is the supplied artwork, cropped to the roundel and given
+   a real alpha channel (the original was flattened onto white). Because the
+   mark is itself teal, anywhere it sits on the teal gradient gets a white
+   backing so it stays legible. */
+.finn-logo { object-fit: contain; }
+
+/* Sidebar */
+.brand-icon { background: #fff; border: 1px solid var(--border); padding: 4px; }
+.brand-logo { width: 100%; height: 100%; display: block; }
+
+/* "Ask FINN" topbar button — white chip on the teal pill */
+.btn-logo {
+  width: 24px; height: 24px; padding: 2px; margin-right: 7px;
+  background: #fff; border-radius: 50%;
+  display: inline-block; vertical-align: -7px;
+}
+
+/* Chat panel header (white background — no chip needed) */
+.chat-logo { width: 30px; height: 30px; display: block; }
+
+/* Floating launcher */
+.finn-toggle { background: #fff; border: 2px solid var(--accent); }
+.finn-toggle .finn-label { color: var(--accent-ink); }
+.toggle-logo { width: 30px; height: 30px; display: block; }
+
+/* ==============================================================================
+   TYPE SCALE — applied
+   Every size below comes from the --fs-* ladder in :root, so the app has one
+   ladder of font sizes. Weights are 600 / 650 / 700.
+
+   The hierarchy is the usual dashboard one, which is what makes the chrome feel
+   larger than the content: sidebar and headings sit ABOVE the page body.
+   ============================================================================ */
+
+.brand-title           { font-size: 1.08rem; font-weight: 700; letter-spacing: 0.04em; }
+.brand-subtitle        { font-size: var(--fs-micro); font-weight: 600; }
+.sidebar-section-title { font-size: var(--fs-micro); }
+.sidebar-link          { font-size: var(--fs-nav); font-weight: 600; padding: 11px 13px; }
+
+.page-title      { font-size: var(--fs-title); font-weight: 700; letter-spacing: -0.025em; }
+.panel-header    { font-size: var(--fs-card);  font-weight: 700; }
+.section-eyebrow { font-size: var(--fs-micro); font-weight: 700; }
+.page-intro-card h3 { font-size: var(--fs-lead); font-weight: 700; }
+.page-intro-card p  { font-size: var(--fs-small); }
+.formula-title   { font-size: var(--fs-card); font-weight: 700; }
+
+.metric-label    { font-size: var(--fs-small); font-weight: 600; }
+.metric-value    { font-size: clamp(1.35rem, 2vw, 1.85rem); font-weight: 700; }
+.metric-subtext  { font-size: var(--fs-micro); font-weight: 500; }
+
+.chart-note, .panel-subhead { font-size: var(--fs-micro); font-weight: 500; }
+.impact-row, .snapshot-item { font-size: var(--fs-body); }
+table.dataTable             { font-size: var(--fs-body) !important; }
+table.dataTable thead th    { font-size: var(--fs-micro) !important; font-weight: 700 !important; }
+
+/* ==============================================================================
+   SIDEBAR — contrasted
+   The rail was rgba(255,255,255,0.96) on a near-white page, which read as no
+   panel at all. It now sits on its own tinted surface, a step darker than both
+   the page and the cards, and the tint follows the theme.
+   ============================================================================ */
+
+.sidebar {
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--sidebar-line);
+  box-shadow: inset -1px 0 0 rgba(255,255,255,0.4);
+}
+.sidebar-link:hover  { background: rgba(255,255,255,0.65); }
+.sidebar-link.active {
+  background: #fff;
+  border-color: var(--sidebar-line);
+  box-shadow: 0 2px 8px rgba(6,59,92,0.08);
+}
+
+/* ==============================================================================
+   THEME SWITCHER — one circle in the topbar
+   Was a pill holding a palette glyph and three dots. It is now a single swatch
+   showing the theme you are on; clicking advances to the next one. The swatch
+   is a conic gradient of that theme's own colours and the hover spins it, so
+   the control shows what it does rather than needing a label.
+   ============================================================================ */
+
+.theme-cycle {
+  width: 30px !important; height: 30px !important;
+  padding: 0 !important; min-width: 0 !important;
+  border-radius: 50% !important;
+  border: 2px solid var(--card) !important;
+  box-shadow: 0 0 0 1px var(--sidebar-line), 0 2px 8px rgba(6,59,92,0.10);
+  cursor: pointer;
+  transition: background var(--tr),
+              transform 0.4s cubic-bezier(0.34,1.56,0.64,1),
+              box-shadow var(--tr);
+}
+.theme-cycle:hover {
+  transform: rotate(120deg) scale(1.1);
+  box-shadow: 0 0 0 1px var(--accent-deep), 0 5px 16px var(--accent-glow);
+}
+.theme-cycle:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
+
+/* The "i" button beside the theme circle. It opens the Documentation page. */
+.docs-btn {
+  width: 30px !important; height: 30px !important;
+  padding: 0 !important; min-width: 0 !important;
+  border-radius: 50% !important;
+  border: 1px solid var(--border) !important;
+  background: var(--card) !important;
+  color: var(--accent-ink) !important;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(6,59,92,0.10);
+}
+.docs-btn:hover { box-shadow: 0 0 0 1px var(--accent-deep), 0 5px 16px var(--accent-glow); }
+.docs-btn:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
+
+/* Each swatch previews its own theme rather than naming it. */
+.dot-green {
+  background: conic-gradient(from 210deg,
+    #B5E6DA 0deg 180deg, #95D8C7 180deg 360deg) !important;
+}
+.dot-blue {
+  background: conic-gradient(from 210deg,
+    #B7DDF2 0deg 180deg, #95CAE8 180deg 360deg) !important;
+}
+/* Blossom is multi-hue, so its swatch shows all four. */
+.dot-coral {
+  background: conic-gradient(from 210deg,
+    #FAD0C3 0deg 90deg, #F8DCA8 90deg 180deg,
+    #B9E3B3 180deg 270deg, #9BDCD8 270deg 360deg) !important;
+}
+
+/* ==============================================================================
+   DASHBOARD PIECES THAT HAD NO STYLES
+   app.R was rewritten for the study-level layout but the stylesheet was never
+   caught up, so these classes rendered as bare divs — a large part of why the
+   page read as inconsistent. Sizes come from the same --fs-* ladder.
+   ============================================================================ */
+
+.panel-header-row {
+  display: flex; flex-wrap: wrap; align-items: flex-start;
+  justify-content: space-between; gap: 10px; margin-bottom: 13px;
+}
+.panel-header-row .panel-header { margin-bottom: 0; }
+
+.pill-group { display: flex; flex-wrap: wrap; gap: 5px; }
+
+.kpi-grid.three-col { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* Summary card: text on the left, gauge on the right. */
+.summary-inner {
+  display: grid; gap: 20px;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: center;
+}
+.summary-left  { min-width: 0; }
+.summary-left h3 { font-size: var(--fs-lead); font-weight: 700; color: var(--navy); margin: 2px 0 6px; }
+.summary-left > div[id], .summary-left p { font-size: var(--fs-body); color: var(--muted); line-height: 1.6; }
+.summary-gauge { min-width: 0; }
+.summary-gauge-label {
+  text-align: center; font-size: var(--fs-micro); font-weight: 600; color: var(--muted);
+}
+
+/* Small factual chips under the summary (warehouse size, credit price, …). */
+.meta-chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.meta-chip {
+  display: inline-flex; align-items: baseline; gap: 6px;
+  padding: 4px 10px; border-radius: 999px;
+  background: var(--accent-light); border: 1px solid var(--border);
+  font-size: var(--fs-micro); color: var(--text);
+}
+.meta-chip-key { font-weight: 700; color: var(--accent-ink); }
+
+/* Methodology warehouse table — the base cell had no rule, only its modifiers. */
+.wh-cell { min-width: 0; font-size: var(--fs-small); }
+
+@media (max-width: 900px) {
+  .summary-inner      { grid-template-columns: 1fr; }
+  .kpi-grid.three-col { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,103 @@
+CREATE OR REPLACE FUNCTION PDIL_PROD.DIS_CORE_DCHADDONS_DOLPHIN_UTILS.DOLPHIN_MISSINGLAB_RANGES_TEMP("STNO" VARCHAR(16777216))
+RETURNS TABLE ("STUDY" VARCHAR(16777216), "COUNTRY" VARCHAR(16777216), "INVESTIGATOR_NAME" VARCHAR(16777216), "SITE_NAME" VARCHAR(16777216), "SITE_STATUS" VARCHAR(16777216), "SITE_NUMBER" VARCHAR(16777216), "SUBJECT" VARCHAR(16777216), "COHORT" VARCHAR(16777216), "ARM" VARCHAR(16777216), "SUBJECT_STATUS" VARCHAR(16777216), "VISIT" VARCHAR(16777216), "VISIT_DATE" DATE, "FORM_NAME" VARCHAR(16777216), "LAB_NAME" VARCHAR(16777216), "ANALYTE_NAME" VARCHAR(16777216), "NUMERIC_VALUE" FLOAT, "COLLECTION_DATE" DATE, "DAYS_OUTSTANDING" NUMBER(38,0), "CRF_PAGE_REFERENCE_DATE" DATE, "RAVE_URL_LINK" VARCHAR(16777216))
+LANGUAGE SQL
+AS '
+   SELECT STUDY,
+          COUNTRY,
+          INVESTIGATOR_NAME,
+          SITE_NAME,
+          SITE_STATUS,
+          SITE_NUMBER,
+          SUBJECT,
+          COHORT,
+          ARM,
+          SUBJECT_STATUS,
+          VISIT_INSTANCE AS VISIT,
+          VISIT_DATE,
+          FORM_NAME,
+          LAB_NAME,
+          ANALYTE_NAME,
+          NUMERIC_VALUE,
+          COLLECTION_DATE,
+          DAYS_OUTSTANDING,
+          CRF_PAGE_REFERENCE_DATE,
+        CASE
+            WHEN SOURCE_SYSTEM = ''ep'' THEN CONCAT(''https://rocheepprod.mdsol.com'',''/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP='',TO_CHAR(FORM_ID))
+            WHEN (SOURCE_SYSTEM = ''usma'' OR SOURCE_SYSTEM = ''pdma'') THEN CONCAT(''https://roche-gma.mdsol.com'',''/MedidataRAVE/SelectRole.aspxpage=CRFPage.aspx&DP='',TO_CHAR(FORM_ID))
+            WHEN SOURCE_SYSTEM = ''pred'' THEN CONCAT(''https://rochecred.mdsol.com'',''/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP='',TO_CHAR(FORM_ID))
+            WHEN SOURCE_SYSTEM = ''pdgred'' THEN CONCAT(''https://genentech-edc.mdsol.com'',''/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP='',TO_CHAR(FORM_ID))
+            WHEN SOURCE_SYSTEM = ''pdgred-2'' THEN CONCAT(''https://genentech-edc-2.mdsol.com'',''/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP='',TO_CHAR(FORM_ID))
+            WHEN SOURCE_SYSTEM = ''horizon-1'' THEN CONCAT(''https://rochehorizon1.mdsol.com'',''/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP='',TO_CHAR(FORM_ID))
+            WHEN SOURCE_SYSTEM = ''horizon-2'' THEN CONCAT(''https://rochehorizon2.mdsol.com'',''/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP='',TO_CHAR(FORM_ID))
+            ELSE ''''
+        END AS RAVE_URL_LINK
+ FROM (
+             SELECT T1.STUDY,
+             T1.SOURCE_SYSTEM,
+             T1.STUDY_ENVIRONMENT,
+             T1.COUNTRY,
+             T1.INVESTIGATOR_NAME,
+             T1.SITE_NUMBER,
+             T1.SITE_NAME,
+             T1.SUBJECT,
+             T1.SUBJECT_STATUS,
+             T1.VISIT_NUMBER,
+             T1.VISIT_NAME,
+             T1.TMPTC,
+             T1.VISIT_INSTANCE,
+             T1.FORM_ID,
+             T1.FORM,
+             T1.FORM_NAME,
+             T1.NOT_DONE,
+             T1.LAB_NAME,
+             T1.FIELD_NAME,
+             T1.ANALYTE_NAME,
+             T1.FIELD_RAW,
+             T1.FIELD_NUMBER AS NUMERIC_VALUE,
+             T1.LAB_UNITS,
+             T1.LAB_LOW,
+             T1.LAB_HIGH,
+             T1.COLLECTION_DATE,
+             COALESCE(T1.COLLECTION_DATE,T1.VISIT_DATE) AS CRF_PAGE_REFERENCE_DATE,
+             DATEDIFF(days, CAST(coalesce(T1.VISIT_DATE,T1.COLLECTION_DATE,RFSTDTC) AS DATE), CURRENT_DATE()) AS DAYS_OUTSTANDING,
+             T1.VISIT_DATE,
+             T1.FIRST_DATA_ENTRY_TIMESTAMP,
+             T1.LAST_UPDATE_TIMESTAMP
+FROM PDIL_PROD.DIS_DCH_FINAL_LIVE_VIEWS.VW_LABS T1
+WHERE  T1.STUDY = stno AND FORM_FIELD NOT IN (
+                        SELECT FORM_FIELD
+                        FROM PDIL_PROD.DIS_DCH_FINAL_LIVE_VIEWS.VW_FIELDS T2
+                        WHERE T2.STUDY = stno AND T2.ANALYTE_NAME IS NOT NULL
+                        AND T2.CODE_LIST_OID IS NOT NULL
+						AND T1.METADATA_VERSION_ID = T2.METADATA_VERSION_ID
+                        AND T1.STUDY = T2.STUDY
+                        )
+AND LENGTH(TRIM(T1.ANALYTE_NAME)) > 0
+AND T1.STUDY_ENVIRONMENT = ''prod''
+AND T1.TYPE = ''CRF''
+AND TRIM(T1.LAB_NAME) IS NOT NULL
+AND T1.LAB_LOW IS NULL AND T1.LAB_HIGH IS NULL
+AND (T1.FIELD_NUMBER IS NOT NULL or T1.FIELD_RAW like ''>%'' or T1.FIELD_RAW like ''<%'')
+ORDER BY COUNTRY, SITE_NUMBER, SUBJECT, VISIT_NUMBER, FORM, ANALYTE_NAME, VISIT_DATE) lb
+-- Add Site Status
+LEFT JOIN (SELECT * FROM (SELECT DISTINCT  CASE WHEN STUDY_NUMBER = ''BO25430'' THEN ''TDM4529g''
+                        ELSE STUDY_NUMBER
+                        END AS STUDY_NUMBER,
+                        STUDY_SITE_NUMBER,
+                        SITE_CURRENT_STATUS AS SITE_STATUS
+        FROM PDIL_PROD.DIS_CORE_RPT_VIEWS.STUDY_SITE_BV_V1
+        WHERE SITE_CURRENT_STATUS NOT IN (''Non-Selected'', ''Cancelled'')
+        ORDER BY STUDY_NUMBER, STUDY_SITE_NUMBER)
+        WHERE STUDY_NUMBER = stno) ss
+        ON lb.STUDY = ss.STUDY_NUMBER AND lb.SITE_NUMBER = ss.STUDY_SITE_NUMBER
+-- Add Cohort
+LEFT JOIN (SELECT DISTINCT STUDYID,
+                           SUBJECT AS SUBJECT_CA,
+                           ACTCHRTCOL AS COHORT,
+                           ACTARMCOL AS ARM
+       FROM PDIL_PROD.DIS_DCH_FINAL_LIVE_SV_VIEWS.SV_CSDM
+       WHERE STUDYID = stno AND DOMAIN = ''CSDM'' AND (ACTCHRTCOL IS NOT NULL OR ACTARMCOL IS NOT NULL)
+       ORDER BY STUDYID, SUBJECT) ca
+ ON lb.STUDY = ca.STUDYID AND lb.SUBJECT = ca.SUBJECT_CA
+
+';

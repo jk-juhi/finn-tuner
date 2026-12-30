@@ -1,0 +1,361 @@
+/* ==============================================================================
+   FINN-Tuner — Main dashboard
+   app.R concatenates this after custom.css, so on equal specificity this file
+   wins. Only the main dashboard's hero row lives here; every colour, radius,
+   shadow and font size below is pulled from the tokens already declared in
+   custom.css, so the two files stay one system.
+
+   Nothing here restyles .metric-card — the Sustainability page still uses that
+   class, and these tiles are a different component with their own colour rules.
+   ============================================================================ */
+
+/* ==============================================================================
+   HERO KPI TILES
+   Four tiles. Each one is a label, an emoji badge and the figure — no
+   descriptor line and no footer strip, so the number is the only thing read.
+   ============================================================================ */
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 13px;
+}
+
+/* Light tint of the tile's hue with dark same-hue ink on top — the pattern
+   .impact-badge already uses, scaled up to a card. A saturated fill was tried
+   and pulled: the four hues this row has always used sit at 2.3–3.0:1 against
+   white, so white text on them is only reachable by darkening the hues past
+   the point where they still read as the dashboard's colours.
+
+   Each modifier sets three values; everything else derives from them.
+     --tile       the pastel hue itself, for the top rule and the blob
+     --tile-soft  that hue at 38%, the card wash
+     --tile-ink   a dark step of the same hue, for the label
+
+   The hues are the pastel versions of the four this row has always used, so
+   the wash is a tint of a tint and lands near white. The ink is what does the
+   work: weakest label pairing is 5.89:1, against a 4.5:1 floor.            */
+.hero-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 132px;
+  padding: 15px 18px 17px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: linear-gradient(150deg, var(--tile-soft), rgba(255, 255, 255, 0.5));
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  transition: transform var(--tr), box-shadow var(--tr);
+}
+.hero-tile:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+
+/* A solid rule of the hue across the top, so each tile still reads as "the
+   green one" at a glance now that the fill is a wash rather than a block. */
+.hero-tile::before {
+  content: "";
+  position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: var(--tile);
+}
+
+/* The same decorative corner blob .metric-card carries, at the same opacity. */
+.hero-tile::after {
+  content: "";
+  position: absolute; right: -30px; top: -26px;
+  width: 104px; height: 104px; border-radius: 50%;
+  background: var(--tile);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.hero-tile-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 10px; position: relative; z-index: 1;
+}
+.hero-tile-label {
+  font-size: var(--fs-small);
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--tile-ink);
+  max-width: 8.5em;
+}
+/* Emoji rather than line icons, to match the sidebar nav and the Standouts
+   list — the app marks its categories with emoji everywhere else. A white
+   plate keeps the emoji's own colours legible whatever the tile hue is. */
+.hero-tile-badge {
+  flex-shrink: 0;
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; line-height: 1;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 1px 4px rgba(6, 59, 92, 0.1);
+}
+
+.hero-tile-value {
+  margin-top: auto;
+  padding-top: 14px;
+  font-size: clamp(1.3rem, 2vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: var(--navy);
+  position: relative; z-index: 1;
+}
+/* animateKPIs() in app.R adds .kpi-pop on navigation; the @keyframes itself is
+   declared in custom.css, alongside the .metric-value rule this mirrors. */
+.hero-tile-value.kpi-pop {
+  animation: kpi-pop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Pastel versions of the four hues this row has carried since the dashboard
+   was written — the same order as .metric-card-blue / -green / -aqua /
+   -purple, just taken up into the pastel range with the rest of the app. */
+.hero-tile-time { --tile: #8FD9EA; --tile-soft: rgba(143, 217, 234, 0.38); --tile-ink: #0B5E74; }
+.hero-tile-cost { --tile: #9CE3BC; --tile-soft: rgba(156, 227, 188, 0.38); --tile-ink: #166534; }
+.hero-tile-co2  { --tile: #93DCD0; --tile-soft: rgba(147, 220, 208, 0.38); --tile-ink: #0C6058; }
+.hero-tile-rate { --tile: #CBB8F7; --tile-soft: rgba(203, 184, 247, 0.38); --tile-ink: #5B21B6; }
+.hero-tile-runs { --tile: #F8DCA8; --tile-soft: rgba(248, 220, 168, 0.38); --tile-ink: #7D560A; }
+
+/* Blossom remaps the set to the same reef hues, and in the same pairing, that
+   custom.css already remaps the .metric-card blobs to. */
+:root[data-theme="coral"] .hero-tile-time { --tile: #F8DCA8; --tile-soft: rgba(248, 220, 168, 0.38); --tile-ink: #7D560A; }
+:root[data-theme="coral"] .hero-tile-cost { --tile: #B9E3B3; --tile-soft: rgba(185, 227, 179, 0.38); --tile-ink: #33632F; }
+:root[data-theme="coral"] .hero-tile-co2  { --tile: #9BDCD8; --tile-soft: rgba(155, 220, 216, 0.38); --tile-ink: #0B6360; }
+:root[data-theme="coral"] .hero-tile-rate { --tile: #F7BDB8; --tile-soft: rgba(247, 189, 184, 0.38); --tile-ink: #A32A24; }
+:root[data-theme="coral"] .hero-tile-runs { --tile: #CBB8F7; --tile-soft: rgba(203, 184, 247, 0.38); --tile-ink: #5B21B6; }
+
+/* The benchmark date, directly under the first hero row. One short line. */
+.hero-asof {
+  display: flex;
+  gap: 7px;
+  align-items: baseline;
+  margin: 11px 2px 0;
+  font-size: var(--fs-micro);
+  font-weight: 500;
+  color: var(--muted);
+}
+.hero-asof-key {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------------------
+   QUERY OPTIMIZATION ROW
+   Four empty tiles sitting below the main five. Placeholders only: nothing
+   is wired up to them yet, so they are deliberately flat and unlabelled -
+   a dashed outline reads as "reserved space" rather than "broken card".
+   Delete .hero-tile-placeholder from the markup once they carry real values
+   and they inherit the normal .hero-tile treatment.
+   ------------------------------------------------------------------------ */
+/* The .hero-asof line sits between the two grids, so an adjacent-sibling
+   rule off .hero-grid would not match. Space it off itself. */
+.hero-grid.four-col {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 13px;
+}
+
+.hero-tile-placeholder {
+  background: rgba(0, 0, 0, 0.012);
+  border: 1px dashed var(--border);
+  box-shadow: none;
+}
+.hero-tile-placeholder:hover {
+  transform: none;
+  box-shadow: none;
+}
+/* The hue rule along the top and the corner blob both come from --tile,
+   which a placeholder has no value for. Switch them off rather than let
+   them render as transparent slivers. */
+.hero-tile-placeholder::before,
+.hero-tile-placeholder::after { display: none; }
+
+
+/* ==============================================================================
+   RESPONSIVE
+   Breakpoints match the two custom.css already uses (1080px, 600px) so the
+   hero row reflows in step with .kpi-grid and the sidebar. The 1150px step is
+   extra: the hero row carries five tiles now, and five across is too cramped
+   before the 1080px step takes over.
+
+   These MUST stay in widest-to-narrowest order. They all use max-width, so at
+   600px every one of them matches and the last one in the file wins.
+   ============================================================================ */
+
+@media (max-width: 1150px) {
+  .hero-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hero-grid.four-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 1080px) {
+  .hero-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-grid.four-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-grid.four-col { grid-template-columns: 1fr; }
+}
+
+/* The first KPI row has no row above it, so it needs no top margin. */
+.hero-grid.four-col.hero-grid-first {
+  margin-top: 0;
+}
+
+/* The small "i" icon. Hover over it, or click it, to see the notes. */
+.info-row {
+  margin: 13px 2px 0;
+}
+.info-wrap {
+  position: relative;
+  display: inline-block;
+  outline: none;
+}
+.info-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--accent-ink);
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  cursor: pointer;
+}
+.info-popup {
+  display: none;
+  position: absolute;
+  top: 30px;
+  left: 0;
+  z-index: 50;
+  width: 440px;
+  max-width: 80vw;
+  padding: 12px 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-hover);
+  font-size: var(--fs-small);
+  color: var(--text);
+}
+.info-popup ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.info-popup li {
+  margin-bottom: 6px;
+}
+.info-wrap:hover .info-popup,
+.info-wrap:focus .info-popup,
+.info-wrap:focus-within .info-popup {
+  display: block;
+}
+
+
+/* ------------------------------------------------------------------------
+   EQUAL GRID
+   Two columns of the same width, and every card in a row the same height.
+   Used by the Sustainability page for its four charts. (.two-col-grid is the
+   2-to-1 version, for a wide chart beside a narrow card.)
+   ------------------------------------------------------------------------ */
+.equal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  align-items: stretch;
+}
+@media (max-width: 1080px) {
+  .equal-grid { grid-template-columns: 1fr; }
+}
+
+/* The "Best query" card holds a long query name, so it may wrap and uses a
+   smaller number size than the other two cards instead of being cut off. */
+.sust-best .metric-value {
+  white-space: normal;
+  font-size: clamp(1rem, 1.35vw, 1.3rem);
+  line-height: 1.2;
+}
+
+
+/* ------------------------------------------------------------------------
+   BEFORE / AFTER / SAVED BLOCKS  (Live Impact)
+   Three big blocks side by side. Each has a coloured top edge and a soft tint
+   of the same colour. "Saved" turns red when the total is negative.
+   Only theme variables and the two pastel "faster / slower" colours are used,
+   so the blocks follow the dark theme too.
+   ------------------------------------------------------------------------ */
+.bv-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin: 4px 0 18px;
+}
+.bv-block {
+  --bv: var(--accent-deep);
+  position: relative;
+  padding: 18px 20px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  border-top: 5px solid var(--bv);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--bv) 22%, var(--card)), var(--card));
+  box-shadow: var(--shadow);
+}
+.bv-before     { --bv: var(--accent-deep); }
+.bv-after      { --bv: #CBB8F7; }
+.bv-saved-good { --bv: #8ADCAE; }
+.bv-saved-bad  { --bv: #F6A9A3; }
+.bv-label {
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.bv-value {
+  margin: 6px 0 4px;
+  font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+}
+.bv-saved-good .bv-value { color: #1F7A52; }
+.bv-saved-bad  .bv-value { color: #B3382F; }
+.bv-note { font-size: var(--fs-small); color: var(--muted); }
+@media (max-width: 800px) {
+  .bv-stats { grid-template-columns: 1fr; }
+}
+
+/* ------------------------------------------------------------------------
+   FOLD  (<details> that is closed until the heading is clicked)
+   ------------------------------------------------------------------------ */
+.finn-details {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0 16px;
+  background: var(--card);
+}
+.finn-details > summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 0;
+  cursor: pointer;
+  list-style: none;
+  font-size: var(--fs-body);
+  font-weight: 650;
+  color: var(--accent-ink);
+}
+.finn-details > summary::-webkit-details-marker { display: none; }
+.finn-details > summary::before {
+  content: "\25B8";                 /* a small right-pointing triangle */
+  display: inline-block;
+  transition: transform var(--tr);
+}
+.finn-details[open] > summary::before { transform: rotate(90deg); }
+.finn-details[open] { padding-bottom: 14px; }

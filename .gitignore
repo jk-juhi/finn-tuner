@@ -1,0 +1,112 @@
+# ============================================================
+# R / RStudio / Shiny
+# ============================================================
+
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+*.Rproj
+.Rapp.history
+
+# Shiny deployment metadata
+rsconnect/
+
+# renv, if used later
+renv/library/
+renv/staging/
+renv/python/
+renv/sandbox/
+
+# Keep renv.lock if you use renv for reproducibility.
+# Uncomment if you do not want to commit it.
+# renv.lock
+
+# ============================================================
+# Environment / Secrets
+# ============================================================
+
+.Renviron
+Renviron
+.env
+.env.*
+*.pem
+*.key
+*.crt
+*.p8
+secrets/
+credentials/
+config/secrets.yml
+
+# ============================================================
+# Snowflake / Connector Outputs
+# ============================================================
+
+# Keep dummy_metrics.csv committed if you want demo data included.
+# Uncomment the next line if you do NOT want any CSV files committed.
+# *.csv
+
+query_history_export.csv
+query_costs_export.csv
+query_carbon_export.csv
+query_summary_export.csv
+snowflake_query_metrics.csv
+real_metrics.csv
+metrics_export.csv
+
+# ============================================================
+# Logs
+# ============================================================
+
+*.log
+logs/
+shinylog/
+
+# ============================================================
+# OS / Editor
+# ============================================================
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ============================================================
+# Temporary / Cache
+# ============================================================
+
+tmp/
+temp/
+.cache/
+*.tmp
+
+CLAUDE.md
+
+# Old backup copy of the app
+.backup-redesign/
+
+# Personal Claude Code settings
+.claude/settings.local.json
+
+# Python cache files (from scripts/build_*.py)
+__pycache__/
+*.pyc
+
+# Word and Excel temporary lock files
+~$*
+
+# Personal one-query benchmark (and an old result file), kept on this computer only
+scripts/snowflake_conn.R
+data/query_optimization_results.csv
+
+# The two queries you paste in for scripts/snowflake_conn.R
+sql/scratch/
+
+# Portfolio copy: never publish the benchmark data, personal reports or credentials
+data/*.csv
+data/*.txt
+reports/
+*.docx
+.Renviron

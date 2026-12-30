@@ -1,0 +1,129 @@
+CREATE OR REPLACE FUNCTION PDIL_PROD.DIS_CORE_DCHADDONS_DOLPHIN_UTILS.DOLPHIN_NON_CONFORMANT_FIELDS_TEMP("STNO" VARCHAR)
+RETURNS TABLE ("STUDY" VARCHAR, "COUNTRY" VARCHAR, "INVESTIGATOR_NAME" VARCHAR, "SITE_NAME" VARCHAR, "SITE_STATUS" VARCHAR, "SITE_NUMBER" VARCHAR, "SUBJECT" VARCHAR, "COHORT" VARCHAR, "ARM" VARCHAR, "SUBJECT_STATUS" VARCHAR, "VISIT" VARCHAR, "VISIT_DATE" DATE, "FORM_NAME" VARCHAR, "RECORD_POSITION" VARCHAR, "FIELD" VARCHAR, "FIELD_VALUE" VARCHAR, "CRITICAL_VARIABLE" VARCHAR, "CRF_PAGE_REFERENCE_DATE" DATE, "RAVE_URL_LINK" VARCHAR)
+LANGUAGE SQL
+AS '
+  WITH CD AS (
+    SELECT *
+    FROM PDIL_PROD.DIS_CORE_DCHADDONS_DOLPHIN_VIEWS.DOLPHIN_CRF_PAGE_REFERENCE_DATE
+    WHERE STUDY = STNO
+  ),
+  NC AS (
+    SELECT DISTINCT
+           d.STUDY,
+           d.SOURCE_SYSTEM,
+           d.STUDY_ENVIRONMENT,
+           d.COUNTRY,
+           d.INVESTIGATOR_NAME,
+           d.SITE_NAME,
+           d.SITE_NUMBER,
+           CAST(d.SUBJECT AS VARCHAR) AS SUBJECT,
+           d.SUBJECT_STATUS,
+           d.VISIT_INSTANCE,
+           d.INSTANCE_REPEAT_NUMBER,
+           d.VISIT_NAME,
+           d.VISIT_DATE,
+           d.FORM_NAME,
+           d.FORM,
+           d.FIELD_LABEL,
+           d.FIELD_NAME,
+           d.FORM_REPEAT_NUMBER,
+           d.LOG_LINE,
+           d.FIELD_RAW,
+           d.FORM_ID,
+           d.RECORD_ID,
+           d.SOURCE_CONFORMANCE_FLAG,
+           d.RECORD_POSITION
+    FROM PDIL_PROD.DIS_DCH_FINAL_LIVE_VIEWS.VW_DATAPAGERECORDS d
+    WHERE d.SOURCE_CONFORMANCE_FLAG = FALSE
+      AND d.TYPE = ''CRF''
+      AND d.STUDY = STNO
+  ),
+  CDS AS (
+    SELECT DISTINCT
+           STUDY_NUMBER,
+           ''TRUE'' AS RACT_STUDY
+    FROM PDIL_PROD.ITR_RDS_RACT_DATA.STUDY_DATA_FIELDS
+    WHERE STUDY_NUMBER = STNO
+  ),
+  CDF AS (
+    SELECT DISTINCT
+           STUDY_NUMBER,
+           CRITICAL_VARIABLE_NAME,
+           CRITICAL_VARIABLE_ID,
+           FORM_OID,
+           FIELD_OID
+    FROM PDIL_PROD.ITR_RDS_RACT_DATA.STUDY_DATA_FIELDS
+    WHERE STUDY_NUMBER = STNO
+  ),
+  SS AS (
+    SELECT DISTINCT
+           CASE WHEN STUDY_NUMBER = ''BO25430'' THEN ''TDM4529g'' ELSE STUDY_NUMBER END AS STUDY_NUMBER,
+           STUDY_SITE_NUMBER,
+           SITE_CURRENT_STATUS AS SITE_STATUS
+    FROM PDIL_PROD.DIS_CORE_RPT_VIEWS.STUDY_SITE_BV_V1
+    WHERE SITE_CURRENT_STATUS NOT IN (''Non-Selected'',''Cancelled'')
+      AND STUDY_NUMBER = STNO
+  ),
+  CA AS (
+    SELECT DISTINCT
+           STUDYID,
+           CAST(SUBJECT AS VARCHAR) AS SUBJECTCA,
+           ACTCHRTCOL AS COHORT,
+           ACTARMCOL  AS ARM
+    FROM PDIL_PROD.DIS_DCH_FINAL_LIVE_SV_VIEWS.SV_CSDM
+    WHERE STUDYID = STNO
+      AND DOMAIN = ''CSDM''
+      AND (ACTCHRTCOL IS NOT NULL OR ACTARMCOL IS NOT NULL)
+  )
+  SELECT DISTINCT
+         NC.STUDY,
+         NC.COUNTRY,
+         NC.INVESTIGATOR_NAME,
+         NC.SITE_NAME,
+         SS.SITE_STATUS,
+         NC.SITE_NUMBER,
+         NC.SUBJECT,
+         CA.COHORT,
+         CA.ARM,
+         NC.SUBJECT_STATUS,
+         CAST(NC.VISIT_INSTANCE AS VARCHAR) AS VISIT,
+         NC.VISIT_DATE,
+         NC.FORM_NAME,
+         CAST(NC.RECORD_POSITION AS VARCHAR) AS RECORD_POSITION,
+         NC.FIELD_LABEL  AS FIELD,
+       --  NC.FIELD_NAME,                             -- kept for logic traceability (not in outputs)
+         NC.FIELD_RAW  AS FIELD_VALUE,
+         CASE
+           WHEN CDS.RACT_STUDY = ''TRUE'' AND CDF.FIELD_OID IS NOT NULL THEN ''Yes''
+           WHEN CDS.RACT_STUDY != ''TRUE'' THEN ''NA''
+           WHEN CDS.RACT_STUDY = ''TRUE'' AND CDF.FIELD_OID IS NULL THEN ''No''
+           ELSE ''NA''
+         END AS CRITICAL_VARIABLE,
+         CD.CRF_PAGE_REFERENCE_DATE,
+         CASE
+           WHEN NC.SOURCE_SYSTEM = ''ep'' THEN CONCAT(''https://rocheepprod.mdsol.com'',''/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP='',TO_CHAR(NC.FORM_ID))
+                        WHEN (NC.SOURCE_SYSTEM = ''usma'' OR NC.SOURCE_SYSTEM = ''pdma'') THEN CONCAT(''https://roche-gma.mdsol.com'',''/MedidataRAVE/SelectRole.aspxpage=CRFPage.aspx&DP='',TO_CHAR(NC.FORM_ID))
+                        WHEN NC.SOURCE_SYSTEM = ''pred'' THEN CONCAT(''https://rochecred.mdsol.com'',''/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP='',TO_CHAR(NC.FORM_ID))
+                        WHEN NC.SOURCE_SYSTEM = ''pdgred'' THEN CONCAT(''https://genentech-edc.mdsol.com'',''/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP='',TO_CHAR(NC.FORM_ID))
+                        WHEN NC.SOURCE_SYSTEM = ''pdgred-2'' THEN CONCAT(''https://genentech-edc-2.mdsol.com'',''/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP='',TO_CHAR(NC.FORM_ID))
+                        WHEN NC.SOURCE_SYSTEM = ''horizon-1'' THEN CONCAT(''https://rochehorizon1.mdsol.com'',''/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP='',TO_CHAR(NC.FORM_ID))
+                        WHEN NC.SOURCE_SYSTEM = ''horizon-2'' THEN CONCAT(''https://rochehorizon2.mdsol.com'',''/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP='',TO_CHAR(NC.FORM_ID))
+           ELSE '''' END AS RAVE_URL_LINK
+  FROM NC
+  LEFT JOIN SS
+    ON NC.STUDY = SS.STUDY_NUMBER
+   AND NC.SITE_NUMBER = SS.STUDY_SITE_NUMBER
+  LEFT JOIN CA
+    ON NC.STUDY   = CA.STUDYID
+   AND NC.SUBJECT = CA.SUBJECTCA
+  LEFT JOIN CDS
+    ON NC.STUDY = CDS.STUDY_NUMBER
+  LEFT JOIN CDF
+    ON NC.STUDY = CDF.STUDY_NUMBER
+   AND NC.FORM  = CDF.FORM_OID
+   AND NC.FIELD_NAME = CDF.FIELD_OID
+  LEFT JOIN CD
+    ON NC.STUDY = CD.STUDY
+   AND NC.FORM_ID = CD.FORM_ID
+   AND NC.RECORD_ID = CD.RECORD_ID
+';

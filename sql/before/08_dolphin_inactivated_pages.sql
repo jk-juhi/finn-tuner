@@ -1,0 +1,227 @@
+CREATE OR REPLACE FUNCTION PDIL_PROD.DIS_CORE_DCHADDONS_DOLPHIN_UTILS.DOLPHIN_INACTIVATED_PAGES("STNO" VARCHAR(16777216))
+RETURNS TABLE ("STUDY" VARCHAR(16777216), "COUNTRY" VARCHAR(16777216), "INVESTIGATOR_NAME" VARCHAR(16777216), "SITE_NAME" VARCHAR(16777216), "SITE_STATUS" VARCHAR(16777216), "SITE_NUMBER" VARCHAR(16777216), "SUBJECT" VARCHAR(16777216), "COHORT" VARCHAR(16777216), "ARM" VARCHAR(16777216), "SUBJECT_STATUS" VARCHAR(16777216), "VISIT" VARCHAR(16777216), "FORM_NAME" VARCHAR(16777216), "INACTIVATION_REASON" VARCHAR(16777216), "INACTIVATED_DATE" TIMESTAMP_NTZ(9), "INACTIVATED_BY" VARCHAR(16777216), "INACTIVATED_ROLE" VARCHAR(16777216), "CRF_PAGE_REFERENCE_DATE" DATE, "CONTAINS_CRITICAL_VARIABLE" VARCHAR(16777216), "COUNT_FIELD_ENTERED" NUMBER(38,0), "RAVE_URL_LINK" VARCHAR(16777216))
+LANGUAGE SQL
+AS '
+
+SELECT   STUDY,
+         COUNTRY,
+         INVESTIGATOR_NAME,
+         SITE_NAME,
+         SITE_STATUS,
+         SITE_NUMBER,
+         SUBJECT,
+         COHORT,
+         ARM,
+         SUBJECT_STATUS,
+         VISIT,
+         FORM_NAME,
+         INACTIVATION_REASON,
+         INACTIVATED_DATE,
+         INACTIVATED_BY,
+         INACTIVATED_ROLE,
+         CRF_PAGE_REFERENCE_DATE,
+         CONTAINS_CRITICAL_VARIABLE,
+         COUNT_FIELD_ENTERED,
+         RAVE_URL_LINK
+FROM (
+
+WITH ALL_AUDITS AS (
+                     SELECT * FROM
+                                  PDIL_PROD.DIS_DCH_FINAL_LIVE_VIEWS.VW_AUDIT_RECORDS
+                     WHERE TYPE = ''CRF'' AND STUDY = stno ),
+
+EX_AUDIT_INACTIVE AS (
+    SELECT
+        STUDY,
+        DATAPAGE_ID,
+        RECORD_ID,
+        FORM_FIELD,
+        max_by(USER, SOURCE_TIMESTAMP) AS USER,
+        max_by(SOURCE_TIMESTAMP, SOURCE_TIMESTAMP) AS ACTIONTIME,  --Create datetime for doing this inactivated action
+        max_by(VALUE, SOURCE_TIMESTAMP) AS MAX_VALUE,
+        max_by(AUDIT_SUBCATEGORY_NAME, SOURCE_TIMESTAMP) AS AUDIT_SUBCATEGORY_NAME
+    FROM
+        ALL_AUDITS
+    WHERE TYPE = ''CRF'' AND STUDY = stno
+    GROUP BY
+        STUDY, DATAPAGE_ID, RECORD_ID, FORM_FIELD
+    HAVING
+        max_by(AUDIT_SUBCATEGORY_NAME, SOURCE_TIMESTAMP) LIKE ''Inactivated%''
+),
+
+--Find Inactivated Record ID from VW_AUDIT_RECORDS
+EX_USER_ROLE AS (
+    SELECT DISTINCT
+        STUDY_NAME,
+        USER_ID,
+        USER_ROLE,
+        USER_DISPLAY_NAME,
+        DELETED_STATUS,
+        SOURCE_TIMESTAMP_START,
+        LEAD(SOURCE_TIMESTAMP_START) OVER (PARTITION BY USER_ID ORDER BY SOURCE_TIMESTAMP_START) AS NEXT_TIMESTAMP   --As duration datetime for each assigned role
+    FROM
+        PDIL_PROD.DIS_DCH_FINAL_LIVE_VIEWS.VW_USER_ROLES
+    WHERE DELETED_STATUS = ''false'' AND STUDY_NAME = stno
+),
+
+--Find all user id && user role, set duration datetime for each role
+EX_RECORDS AS (
+    SELECT DISTINCT
+        EX_AUDIT_INACTIVE.STUDY,
+        EX_AUDIT_INACTIVE.DATAPAGE_ID,
+        EX_AUDIT_INACTIVE.RECORD_ID
+    FROM
+        EX_AUDIT_INACTIVE
+    JOIN
+        EX_USER_ROLE V1
+    ON
+        EX_AUDIT_INACTIVE.STUDY = V1.STUDY_NAME
+        AND EX_AUDIT_INACTIVE.USER = V1.USER_ID
+        AND EX_AUDIT_INACTIVE.ACTIONTIME >= V1.SOURCE_TIMESTAMP_START
+        AND (EX_AUDIT_INACTIVE.ACTIONTIME < V1.NEXT_TIMESTAMP OR V1.NEXT_TIMESTAMP IS NULL)
+        -- ACTIONTIME should be between role assign''s start datetime and end datetime(Null is not end date)
+    WHERE
+        V1.USER_ROLE IN (
+            ''CRC-1'', ''CRC-1I'', ''CRC-2'', ''PI-1'', ''PI-1I'', ''PI-2'',   --pdgred(LP)
+            ''CRC'', ''Clinical Research Coordinator 2'', ''CRC Unblinded'', ''CRC-1I'', ''Investigator'', ''PI-1I'',    --ep
+            ''INV-1'', ''Investigator'', ''Investigator - IVRS'', ''Study Coordinator / CRC'', ''Study Coordinator / CRC - IVRS'',   --pdma
+            ''Clinical Research Coordinator 2'', ''Clinical Research Coordinator 3'', ''Investigator''          --pred
+        )
+)
+-- If a user (who was in the CRC/PI role at that time) inactivated a record ID, regardless of whether it has data, then output the view as EX_RECORDS.
+-- This output will be excluded by T1 (action lines 162-165), allowing T1 to exclude records where the CRC/PI inactivated the log.
+SELECT
+    T1.STUDY,
+    T3.COUNTRY,
+    T3.INVESTIGATOR_NAME,
+    T3.SITE_NAME,
+    ss.SITE_STATUS,
+    T3.SITE_NUMBER,
+    CAST(T2.SUBJECT AS VARCHAR) AS SUBJECT,
+    ca.COHORT,
+    ca.ARM,
+    T3.SUBJECT_STATUS,
+    T3.ACTIVE_STATUS,
+    T2.VISIT_NAME,
+    T2.VISIT_INSTANCE AS VISIT,
+    T2.FORM_LONG_NAME AS FORM_NAME,
+    T2.INACTIVATION_REASON,
+    T2.ACTIVE_UPDATED AS INACTIVATED_DATE,
+    COALESCE(T4.USER_DISPLAY_NAME, T2.ACTIVE_UPDATED_BY) AS INACTIVATED_BY,
+    T4.USER_ROLE AS INACTIVATED_ROLE,
+    T1.DATAPAGE_ID,
+    CAST(NULL AS DATE) AS CRF_PAGE_REFERENCE_DATE,
+    CASE
+        WHEN T2.STUDY = T5.STUDY_NUMBER AND T2.FORM = T6.FORM_OID THEN ''TRUE''
+        WHEN T5.RACT_STUDY = ''TRUE'' THEN ''FALSE''
+        ELSE ''NA''
+    END AS CONTAINS_CRITICAL_VARIABLE,
+    COUNT(T1.MAX_VALUE) AS "COUNT_FIELD_ENTERED",
+    CASE
+         WHEN T1.SOURCE_SYSTEM = ''ep'' THEN CONCAT(''https://rocheepprod.mdsol.com'',''/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP='',TO_CHAR(T1.DATAPAGE_ID))
+         WHEN (T1.SOURCE_SYSTEM = ''usma'' OR T1.SOURCE_SYSTEM = ''pdma'') THEN CONCAT(''https://roche-gma.mdsol.com'',''/MedidataRAVE/SelectRole.aspxpage=CRFPage.aspx&DP='',TO_CHAR(T1.DATAPAGE_ID))
+         WHEN T1.SOURCE_SYSTEM = ''pred'' THEN CONCAT(''https://rochecred.mdsol.com'',''/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP='',TO_CHAR(T1.DATAPAGE_ID))
+         WHEN T1.SOURCE_SYSTEM = ''pdgred'' THEN CONCAT(''https://genentech-edc.mdsol.com'',''/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP='',TO_CHAR(T1.DATAPAGE_ID))
+         WHEN T1.SOURCE_SYSTEM = ''pdgred-2'' THEN CONCAT(''https://genentech-edc-2.mdsol.com'',''/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP='',TO_CHAR(T1.DATAPAGE_ID))
+         WHEN T1.SOURCE_SYSTEM = ''horizon-1'' THEN CONCAT(''https://rochehorizon1.mdsol.com'',''/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP='',TO_CHAR(T1.DATAPAGE_ID))
+         WHEN T1.SOURCE_SYSTEM = ''horizon-2'' THEN CONCAT(''https://rochehorizon2.mdsol.com'',''/MedidataRAVE/SelectRole.aspx?page=CRFPage.aspx&DP='',TO_CHAR(T1.DATAPAGE_ID))
+    ELSE ''''
+    END AS RAVE_URL_LINK
+FROM (
+    SELECT STUDY,
+           SOURCE_SYSTEM,
+           DATAPAGE_ID,
+           RECORD_ID,
+           FORM_FIELD,
+           max_by(USER, SOURCE_TIMESTAMP) AS USER,
+           max_by(VALUE, SOURCE_TIMESTAMP) AS MAX_VALUE,
+           max_by(AUDIT_SUBCATEGORY_NAME, SOURCE_TIMESTAMP) AS AUDIT_SUBCATEGORY_NAME,
+           LEFT(FORM_FIELD, CHARINDEX(''.'', FORM_FIELD) - 1) AS FORMX
+    FROM ALL_AUDITS
+    WHERE STUDY = stno AND TYPE = ''CRF'' AND upper(AUDIT_SUBCATEGORY_NAME) LIKE ''%ENTER%''
+    GROUP BY STUDY, SOURCE_SYSTEM, DATAPAGE_ID, RECORD_ID, FORM_FIELD
+    HAVING length(max_by(VALUE, SOURCE_TIMESTAMP)) > 0
+        AND max_by(USER, SOURCE_TIMESTAMP) != ''systemuser''
+        AND trim(max_by(VALUE, SOURCE_TIMESTAMP)) != '' ''
+        AND ((max_by(VALUE, SOURCE_TIMESTAMP) != ''0'') OR
+             (max_by(VALUE, SOURCE_TIMESTAMP) = ''0'' AND (STUDY, FORM_FIELD) NOT IN
+                (SELECT STUDY, FORM_FIELD
+                 FROM PDIL_PROD.DIS_DCH_FINAL_LIVE_VIEWS.VW_FIELDS
+                 WHERE STUDY = stno AND CONTROL_TYPE = ''CheckBox'' AND DATA_TYPE = ''integer'')
+            )
+        )
+) T1
+
+INNER JOIN (SELECT DISTINCT * exclude(SUBJECT), CAST(SUBJECT AS VARCHAR) AS SUBJECT FROM PDIL_PROD.DIS_DCH_FINAL_LIVE_VIEWS.VW_DATA_PAGES WHERE STUDY = stno AND TYPE = ''CRF'') T2
+      ON T1.STUDY = T2.STUDY AND T1.DATAPAGE_ID = T2.FORM_ID AND T2.ACTIVE_STATUS = ''false''
+
+LEFT JOIN (SELECT * exclude(SUBJECT), CAST(SUBJECT AS VARCHAR) AS SUBJECT FROM PDIL_PROD.DIS_DCH_FINAL_LIVE_VIEWS.VW_SUBJECTS WHERE STUDY = stno AND TYPE = ''CRF'') T3
+      ON T1.STUDY = T3.STUDY AND T2.SUBJECT = T3.SUBJECT
+LEFT JOIN (
+    SELECT * FROM (
+        SELECT DISTINCT STUDY_NAME,
+                        USER_ID,
+                        USER_ROLE,
+                        USER_DISPLAY_NAME,
+                        SOURCE_TIMESTAMP_START,
+                        ROW_NUMBER() OVER (PARTITION BY USER_ID ORDER BY SOURCE_TIMESTAMP_START DESC) AS RowNum
+        FROM PDIL_PROD.DIS_DCH_FINAL_LIVE_VIEWS.VW_USER_ROLES
+        WHERE STUDY_NAME = stno
+    )
+    WHERE RowNum = 1
+) T4
+ON  T2.ACTIVE_UPDATED_BY = T4.USER_ID
+LEFT JOIN (
+    SELECT DISTINCT STUDY_NUMBER,
+                    ''TRUE'' AS RACT_STUDY
+    FROM PDIL_PROD.ITR_RDS_RACT_DATA.STUDY_DATA_FIELDS
+    WHERE STUDY_NUMBER = stno
+) T5
+ON T2.STUDY = T5.STUDY_NUMBER
+LEFT JOIN (
+    SELECT DISTINCT
+        STUDY_NUMBER,
+        FORM_OID
+    FROM PDIL_PROD.ITR_RDS_RACT_DATA.STUDY_DATA_FIELDS
+    WHERE STUDY_NUMBER = stno
+) T6
+ON T2.STUDY = T6.STUDY_NUMBER AND T2.FORM = T6.FORM_OID
+--Add site
+LEFT JOIN (SELECT * FROM (SELECT DISTINCT  CASE WHEN STUDY_NUMBER = ''BO25430'' THEN ''TDM4529g''
+                        ELSE STUDY_NUMBER
+                        END AS STUDY_NUMBER,
+                        STUDY_SITE_NUMBER,
+                        SITE_CURRENT_STATUS AS SITE_STATUS
+        FROM PDIL_PROD.DIS_CORE_RPT_VIEWS.STUDY_SITE_BV_V1
+        WHERE SITE_CURRENT_STATUS NOT IN (''Non-Selected'', ''Cancelled'')
+        ORDER BY STUDY_NUMBER, STUDY_SITE_NUMBER)
+        WHERE STUDY_NUMBER = stno) ss
+        ON T2.STUDY = ss.STUDY_NUMBER AND T3.SITE_NUMBER = ss.STUDY_SITE_NUMBER
+ -- Add Cohort
+LEFT JOIN (SELECT DISTINCT STUDYID,
+                           CAST(SUBJECT AS VARCHAR) AS SUBJECT_CA,
+                           ACTCHRTCOL AS COHORT,
+                           ACTARMCOL AS ARM
+       FROM PDIL_PROD.DIS_DCH_FINAL_LIVE_SV_VIEWS.SV_CSDM
+       WHERE STUDYID = stno AND DOMAIN = ''CSDM'' AND (ACTCHRTCOL IS NOT NULL OR ACTARMCOL IS NOT NULL) AND STUDYID IN (''BN42082'')
+       ORDER BY STUDYID, SUBJECT_CA) ca
+ ON T2.STUDY = ca.STUDYID AND T2.SUBJECT = ca.SUBJECT_CA
+ -- Filter final output
+WHERE T4.USER_ROLE NOT IN (
+    ''CRC'',''CRC-1'',''CRC-1I'',''Study Coordinator / CRC'',''Study Coordinator / CRC - IVRS'',
+    ''SystemRole'',''View-1'', ''Read All Sites - IT Admin'', ''Read All'', ''Read Only'', ''Batch Upload''
+)
+AND (T1.STUDY, T1.DATAPAGE_ID, T1.RECORD_ID) NOT IN (
+    SELECT STUDY, DATAPAGE_ID, RECORD_ID
+    FROM EX_RECORDS
+)   AND T3.ACTIVE_STATUS = ''true''
+
+--exclude records which CRC/PI inactivated the log.
+GROUP BY T1.STUDY,T1.SOURCE_SYSTEM, T3.COUNTRY, INVESTIGATOR_NAME, T3.SITE_NAME, ss.SITE_STATUS,T3.SITE_NUMBER,
+         T2.SUBJECT, ca.COHORT, ca.ARM, T3.SUBJECT_STATUS,T3.ACTIVE_STATUS, T2.VISIT_NAME, T2.VISIT_INSTANCE,
+         T2.FORM_LONG_NAME, T2.INACTIVATION_REASON, T2.ACTIVE_UPDATED,
+         T4.USER_DISPLAY_NAME, T2.ACTIVE_UPDATED_BY, T4.USER_ROLE,
+         CONTAINS_CRITICAL_VARIABLE, T1.DATAPAGE_ID,RAVE_URL_LINK)
+
+
+';

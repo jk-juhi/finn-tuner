@@ -1,0 +1,293 @@
+/* ================================================================
+   FINN-Tuner - Midnight theme (dark blue)
+
+   Loaded LAST (see custom_css in app.R), so everything here wins over
+   custom.css and custom-dashboard.css.
+
+   How it works, in two parts:
+
+   1. The colour variables. Most of the app already paints itself with
+      var(--card), var(--text), var(--border) and so on, so changing those
+      variables turns most of the page dark blue by itself.
+   2. The overrides at the bottom. A few rules in custom.css write a light colour
+      straight into the rule (background: #fff, a pale pastel badge, ...).
+      A variable cannot reach those, so each one is listed here by name.
+
+   Everything is scoped to :root[data-theme="dark"], so the three pastel themes
+   are untouched. The charts are not styled here: plotly and ggplot draw their own
+   colours, which come from chart_colours() in R/0_utils.R.
+
+   The palette is dark blue, not black:
+     page      #0B1733      cards     #14264F      sidebar   #091229
+     text      #E6EEFC      muted     #9BB0D6      border    #2A4073
+   ================================================================ */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --navy:          #F1F6FF;     /* used for headings and big numbers, so it is LIGHT here */
+  --bg:            #0B1733;
+  --card:          #14264F;
+  --text:          #E6EEFC;
+  --muted:         #9BB0D6;
+  --border:        #2A4073;
+  --shadow:        0 8px 24px rgba(2,8,24,0.45);
+  --shadow-hover:  0 16px 40px rgba(2,8,24,0.60);
+
+  /* Fills stay light blue and the text on them stays dark, the same
+     pastel-fill / dark-ink pairing the other themes use. Dark ink on #86B6FF
+     is about 8:1. */
+  --accent:        #86B6FF;
+  --accent-deep:   #5E96F2;
+  --accent-ink:    #0A1F4D;
+  --accent-light:  rgba(134,182,255,0.18);
+  --accent-glow:   rgba(94,150,242,0.35);
+
+  --sidebar-bg:    #091229;
+  --sidebar-line:  #1E3260;
+  --wash-1:        rgba(70,120,230,0.22);
+  --wash-2:        rgba(40,90,200,0.18);
+}
+
+/* The topbar swatch for this theme. It is not scoped to the dark theme,
+   because the swatch has to show on every theme. */
+.dot-dark {
+  background: conic-gradient(from 0deg,
+    #0B1733 0deg 180deg, #86B6FF 180deg 360deg) !important;
+}
+
+
+/* ── Text that was written in --accent-ink, but sits on a CARD ───────────────
+   On the pastel themes --accent-ink is a dark teal, fine on white. Here it is
+   dark navy, which would vanish on a dark card, so these use the light accent. */
+:root[data-theme="dark"] .section-eyebrow,
+:root[data-theme="dark"] .impact-reduction,
+:root[data-theme="dark"] .const-key,
+:root[data-theme="dark"] .const-val a,
+:root[data-theme="dark"] .wh-credits,
+:root[data-theme="dark"] .meta-chip-key,
+:root[data-theme="dark"] .info-icon,
+:root[data-theme="dark"] .filter-pill:hover,
+:root[data-theme="dark"] .finn-toggle .finn-label,
+:root[data-theme="dark"] .filter-select .selectize-dropdown .active {
+  color: var(--accent) !important;
+}
+:root[data-theme="dark"] .theme-cycle:focus-visible { outline-color: var(--accent); }
+
+/* Muted greys that were written as a fixed pale grey */
+:root[data-theme="dark"] .sidebar-section-title,
+:root[data-theme="dark"] .metric-subtext,
+:root[data-theme="dark"] .impact-header { color: var(--muted); }
+
+
+/* ── Surfaces that were written as plain white ──────────────────────────────── */
+:root[data-theme="dark"] .impact-row,
+:root[data-theme="dark"] .filter-pill,
+:root[data-theme="dark"] .filter-select .selectize-input,
+:root[data-theme="dark"] .filter-select select,
+:root[data-theme="dark"] .download-btn,
+:root[data-theme="dark"] .wh-row:not(.wh-header),
+:root[data-theme="dark"] .finn-panel,
+:root[data-theme="dark"] .finn-toggle,
+:root[data-theme="dark"] .btn-logo,
+:root[data-theme="dark"] .brand-icon {
+  background: var(--card) !important;
+}
+
+/* Page surface behind the cards: slightly lighter than the page */
+:root[data-theme="dark"] .formula-equation,
+:root[data-theme="dark"] .wh-header,
+:root[data-theme="dark"] table.dataTable thead th,
+:root[data-theme="dark"] .finn-bubble-assistant,
+:root[data-theme="dark"] .finn-typing,
+:root[data-theme="dark"] .finn-input {
+  background: rgba(134,182,255,0.09) !important;
+  color: var(--text) !important;
+}
+:root[data-theme="dark"] .finn-input:focus { background: var(--card) !important; }
+:root[data-theme="dark"] .finn-prompt-btn {
+  background: var(--accent-light) !important;
+  color: var(--accent) !important;
+  border-color: rgba(134,182,255,0.35) !important;
+}
+:root[data-theme="dark"] .finn-prompt-btn:hover {
+  background: var(--accent) !important;
+  color: var(--accent-ink) !important;
+}
+:root[data-theme="dark"] .download-btn:hover { color: var(--accent-ink) !important; }
+
+/* The two gradients that fade from white to a pale tint */
+:root[data-theme="dark"] .summary-card {
+  background: linear-gradient(135deg, rgba(27,48,98,0.97), rgba(20,38,79,0.97));
+}
+:root[data-theme="dark"] .trend-sparkline-wrap,
+:root[data-theme="dark"] .equiv-block,
+:root[data-theme="dark"] .formula-equation-total,
+:root[data-theme="dark"] .wh-row-highlight {
+  background: var(--accent-light) !important;
+  border-color: var(--border) !important;
+}
+:root[data-theme="dark"] .hero-tile-placeholder { background: rgba(255,255,255,0.02); }
+
+/* Sidebar */
+:root[data-theme="dark"] .sidebar { box-shadow: inset -1px 0 0 rgba(134,182,255,0.10); }
+:root[data-theme="dark"] .sidebar-link:hover { background: rgba(134,182,255,0.12); }
+:root[data-theme="dark"] .sidebar-link.active {
+  background: var(--card);
+  box-shadow: 0 2px 8px rgba(2,8,24,0.45);
+}
+:root[data-theme="dark"] .finn-close-btn { background: rgba(255,255,255,0.10); }
+:root[data-theme="dark"] .finn-close-btn:hover { background: rgba(255,255,255,0.20); }
+
+
+/* ── Coloured badges and values ─────────────────────────────────────────────── */
+:root[data-theme="dark"] .impact-badge.green,
+:root[data-theme="dark"] .green-pill  { background: rgba(74,222,128,0.18);  color: #86EFAC; }
+:root[data-theme="dark"] .impact-badge.aqua   { background: rgba(45,212,191,0.18);  color: #5EEAD4; }
+:root[data-theme="dark"] .impact-badge.blue   { background: rgba(96,165,250,0.20);  color: #93C5FD; }
+:root[data-theme="dark"] .impact-badge.purple { background: rgba(167,139,250,0.20); color: #C4B5FD; }
+:root[data-theme="dark"] .impact-value-before { color: #FF9A92; }
+:root[data-theme="dark"] .impact-value-after  { color: #6EE7A8; }
+:root[data-theme="dark"] .grain-note-warn     { color: #FBBF24; }
+
+
+/* ── The hero tiles (Live Impact and Query Details cards) ───────────────────
+   The tile inks are dark colours for text on a pale tile. On a dark card they
+   become the pastel itself. */
+:root[data-theme="dark"] .hero-tile-time { --tile-soft: rgba(143,217,234,0.20); --tile-ink: #8FD9EA; }
+:root[data-theme="dark"] .hero-tile-cost { --tile-soft: rgba(156,227,188,0.20); --tile-ink: #9CE3BC; }
+:root[data-theme="dark"] .hero-tile-co2  { --tile-soft: rgba(147,220,208,0.20); --tile-ink: #93DCD0; }
+:root[data-theme="dark"] .hero-tile-rate { --tile-soft: rgba(203,184,247,0.22); --tile-ink: #CBB8F7; }
+:root[data-theme="dark"] .hero-tile-runs { --tile-soft: rgba(248,220,168,0.20); --tile-ink: #F8DCA8; }
+
+
+/* ── Tables (Query Details uses DT) ─────────────────────────────────────────── */
+:root[data-theme="dark"] table.dataTable,
+:root[data-theme="dark"] table.dataTable tbody tr,
+:root[data-theme="dark"] table.dataTable tbody td,
+:root[data-theme="dark"] .dataTables_wrapper {
+  background-color: transparent !important;
+  color: var(--text) !important;
+}
+:root[data-theme="dark"] table.dataTable tbody td,
+:root[data-theme="dark"] table.dataTable thead th,
+:root[data-theme="dark"] table.dataTable.no-footer { border-color: var(--border) !important; }
+:root[data-theme="dark"] table.dataTable.stripe tbody tr.odd,
+:root[data-theme="dark"] table.dataTable.display tbody tr.odd,
+:root[data-theme="dark"] table.dataTable tbody tr.odd { background-color: rgba(134,182,255,0.05) !important; }
+:root[data-theme="dark"] table.dataTable.hover tbody tr:hover,
+:root[data-theme="dark"] table.dataTable.display tbody tr:hover,
+:root[data-theme="dark"] table.dataTable tbody tr:hover { background-color: rgba(134,182,255,0.12) !important; }
+:root[data-theme="dark"] .dataTables_wrapper .dataTables_info,
+:root[data-theme="dark"] .dataTables_wrapper .dataTables_length,
+:root[data-theme="dark"] .dataTables_wrapper .dataTables_filter,
+:root[data-theme="dark"] .dataTables_wrapper .dataTables_paginate { color: var(--muted) !important; }
+:root[data-theme="dark"] .dataTables_wrapper .dataTables_paginate .paginate_button { color: var(--muted) !important; }
+:root[data-theme="dark"] .dataTables_wrapper .dataTables_paginate .paginate_button.current,
+:root[data-theme="dark"] .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
+  background: var(--accent-light) !important;
+  border-color: var(--accent) !important;
+  color: var(--text) !important;
+}
+:root[data-theme="dark"] .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+  background: var(--accent-light) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+:root[data-theme="dark"] .dataTables_wrapper input,
+:root[data-theme="dark"] .dataTables_wrapper select {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+
+/* ── Form controls (Bootstrap and selectize) ────────────────────────────────── */
+:root[data-theme="dark"] .form-control,
+:root[data-theme="dark"] .form-select,
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] input[type="text"],
+:root[data-theme="dark"] input[type="search"] {
+  background-color: var(--card);
+  color: var(--text);
+  border-color: var(--border);
+}
+:root[data-theme="dark"] .form-control::placeholder,
+:root[data-theme="dark"] textarea::placeholder { color: var(--muted); }
+:root[data-theme="dark"] .selectize-input,
+:root[data-theme="dark"] .selectize-input input { color: var(--text) !important; }
+:root[data-theme="dark"] .selectize-dropdown,
+:root[data-theme="dark"] .selectize-dropdown-content {
+  background: var(--card);
+  color: var(--text);
+  border-color: var(--border);
+}
+:root[data-theme="dark"] .selectize-dropdown .option:hover,
+:root[data-theme="dark"] .selectize-dropdown .active { background: var(--accent-light); }
+
+
+/* ── Code blocks and small bits of text ─────────────────────────────────────── */
+:root[data-theme="dark"] code,
+:root[data-theme="dark"] pre {
+  background: rgba(134,182,255,0.10);
+  color: #BFD6FF;
+  border-color: var(--border);
+}
+:root[data-theme="dark"] hr { border-color: var(--border); opacity: 1; }
+:root[data-theme="dark"] a { color: var(--accent); }
+:root[data-theme="dark"] ::selection { background: rgba(134,182,255,0.35); }
+
+/* Scrollbars follow the dark surface instead of the bright default */
+:root[data-theme="dark"] * { scrollbar-color: #2A4073 transparent; }
+
+
+/* ── The plotly charts ──────────────────────────────────────────────────────── */
+:root[data-theme="dark"] .js-plotly-plot .plotly .main-svg { background: transparent !important; }
+
+
+/* ── Fixes after looking at the page ────────────────────────────────────────── */
+
+/* The active filter pill keeps its blue gradient. The rule that turns pills into
+   cards above would otherwise win and leave dark text on a dark pill. */
+:root[data-theme="dark"] .filter-pill.active-pill {
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep)) !important;
+  color: var(--accent-ink) !important;
+}
+
+/* The hero tiles fade to white on the pastel themes. Here they fade to the card. */
+:root[data-theme="dark"] .hero-tile {
+  background: linear-gradient(150deg, var(--tile-soft), var(--card));
+}
+
+/* Table: the filter row under the headings, and the page buttons (Bootstrap) */
+:root[data-theme="dark"] .dataTables_wrapper thead tr,
+:root[data-theme="dark"] .dataTables_wrapper thead td,
+:root[data-theme="dark"] .dataTables_scrollHead { background-color: rgba(134,182,255,0.06) !important; }
+:root[data-theme="dark"] .page-link {
+  background-color: var(--card);
+  border-color: var(--border);
+  color: var(--muted);
+}
+:root[data-theme="dark"] .page-item.active .page-link,
+:root[data-theme="dark"] .page-link:hover {
+  background-color: var(--accent-light);
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+/* Methodology and Query Optimizer: text that sits on a see-through blue chip.
+   Those rules write var(--accent-ink), which is dark navy in this theme. */
+:root[data-theme="dark"] .mt-arrow-what,
+:root[data-theme="dark"] .mt-outcome strong,
+:root[data-theme="dark"] .mt-term:not(.mt-term-result),
+:root[data-theme="dark"] .mt-example-label,
+:root[data-theme="dark"] .qo-badge-ai,
+:root[data-theme="dark"] .qo-suggestion-num,
+:root[data-theme="dark"] .qo-impact-pct {
+  color: var(--accent) !important;
+}
+
+/* The Saved block's number, and the fold heading */
+:root[data-theme="dark"] .bv-saved-good .bv-value { color: #6EE7A8; }
+:root[data-theme="dark"] .bv-saved-bad  .bv-value { color: #FF8F86; }
+:root[data-theme="dark"] .finn-details > summary { color: var(--accent); }
