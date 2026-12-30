@@ -170,7 +170,7 @@ add_access_counts <- function(studies, access) {
   # Use 1, which means "report the single measured run as-is".
   if (is.null(access) ||
       !all(c("STUDY_NUMBER", "NO_OF_TIME_FILE_ACCESSED") %in% names(access))) {
-    studies$access_count <- 1L
+    studies$access_count <- rep(1L, nrow(studies))
     return(studies)
   }
 
